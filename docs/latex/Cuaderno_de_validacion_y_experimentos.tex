@@ -1,0 +1,308 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noquoting,es-nodecimaldot,es-noshorthands,es-tabla]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx,longtable,calc}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{newunicodechar}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{χ}{\ensuremath{\chi}}
+\newunicodechar{Θ}{\ensuremath{\Theta}}
+\newunicodechar{ᵢ}{\ensuremath{_i}}
+\newunicodechar{₄}{\ensuremath{_4}}
+\newunicodechar{⌊}{\ensuremath{\lfloor}}
+\newunicodechar{⌋}{\ensuremath{\rfloor}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{∑}{\ensuremath{\sum}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{∞}{\ensuremath{\infty}}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{₀}{\ensuremath{_0}}
+\newunicodechar{₁}{\ensuremath{_1}}
+\newunicodechar{₂}{\ensuremath{_2}}
+\newunicodechar{₃}{\ensuremath{_3}}
+\newunicodechar{ₖ}{\ensuremath{_k}}
+\newunicodechar{ₙ}{\ensuremath{_n}}
+\newunicodechar{²}{\ensuremath{^2}}
+\newunicodechar{³}{\ensuremath{^3}}
+\newunicodechar{⁹}{\ensuremath{^9}}
+\newunicodechar{⁶}{\ensuremath{^6}}
+\newunicodechar{⁻}{\ensuremath{^-}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{☐}{\ensuremath{\square}}
+\newunicodechar{✓}{\ensuremath{\checkmark}}
+\usepackage{booktabs,array,caption,enumitem,float}
+\floatplacement{figure}{H}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlist{itemsep=1pt,topsep=3pt}
+\graphicspath{{../../experimentos/figuras/}{../capturas/}}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parskip}{3pt plus 1pt}
+\usepackage{fvextra}
+\usepackage{xurl}
+\urlstyle{tt}
+\setcounter{secnumdepth}{0}
+
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{\sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}\else\usebox{\pandoc@box}\fi}
+\makeatother
+\setkeys{Gin}{width=\linewidth,height=0.42\textheight,keepaspectratio}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\addto\captionsspanish{\renewcommand{\figurename}{Figura}}
+\title{Cuaderno de validación y experimentos}
+\author{}
+\date{\normalsize Proyecto 6 · Ranking, unranking y generación ordenada de objetos
+combinatorios · Datos generados con
+\texttt{python\ -m\ experimentos.ejecutar\_todo} (semilla 2026)}
+\begin{document}
+\maketitle
+\section{1. Casos de validación mínima}
+
+Valor teórico calculado a mano frente al valor que devuelve el software. Archivo: \nolinkurl{datos/validacion.csv}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 6\tabcolsep) * \real{0.4660}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 6\tabcolsep) * \real{0.1570}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 6\tabcolsep) * \real{0.1710}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 6\tabcolsep) * \real{0.2060}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Caso
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Valor teórico
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Valor del software
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}¿Coincide?
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Rango de CAB entre las permutaciones de ABC & 4 & 4 & Sí \\
+Rango de \{2, 4, 5\} entre las 3-combinaciones de \{1, \ldots, 6\} & 13 & 13 & Sí \\
+unrank(4) entre las permutaciones de ABC & CAB & CAB & Sí \\
+unrank(13) entre las 3-combinaciones de \{1, \ldots, 6\} & (2, 4, 5) & (2, 4, 5) & Sí \\
+rank(unrank(r)) = r en permutaciones, n ≤ 10 & se cumple & se cumple & Sí \\
+rank(unrank(r)) = r en combinaciones, n ≤ 10 & se cumple & se cumple & Sí \\
+Subconjuntos de \{1, \ldots, 10\} de 3 elementos sin consecutivos: C(8, 3) & 56 & 56 & Sí \\
+\end{longtable}
+
+Los 7 casos coinciden. Además, la batería de pruebas automáticas (\texttt{pytest}) ejecuta 202 pruebas, incluidas pruebas de propiedades con hypothesis y el contraste exacto con \texttt{itertools} y \nolinkurl{sympy.combinatorics.Permutation}; todas pasan.
+
+\textbf{Cálculos a mano.}
+
+\[\operatorname{rank}(\text{CAB}) = 2\cdot 2! + 0\cdot 1! + 0\cdot 0! = 4 \quad \operatorname{rank}(\{2,4,5\}) = \binom{5}{2} + \binom{3}{1} = 13 \quad \binom{10-3+1}{3} = \binom{8}{3} = 56\]
+
+\section{2. Diseño experimental}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.7500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Elemento
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Detalle
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Hipótesis H1 & El unranking directo responde en tiempo polinomial en \(n\); la enumeración secuencial crece con el número de objetos \(N\) \\
+Hipótesis H2 & El muestreo por unranking de un rango uniforme es uniforme sobre los objetos \\
+Datos & Permutaciones con \(n = 1, \dots, 20\); combinaciones \(\binom{n}{\lfloor n/2 \rfloor}\) con \(n = 2, \dots, 30\); rangos al azar con semilla fija \\
+Repeticiones & 30 rangos por tamaño; cada unranking se mide como el mejor de 5 lotes de 50 llamadas \\
+Líneas base & \texttt{itertools.permutations}, \texttt{itertools.combinations} (enumeración) y \texttt{sympy} \nolinkurl{Permutation.unrank_lex} \\
+Estadística & Pendiente de la regresión log-log con IC 95 \%; prueba \(\chi^2\) de uniformidad con \(10^5\) muestras (\(\alpha = 0{,}05\)) \\
+\end{longtable}
+
+\section{3. Resultados: tiempos por consulta}
+
+Medianas en microsegundos. Archivos: \nolinkurl{datos/tiempos_crudos.csv} (cada medición) y \nolinkurl{datos/tiempos_resumen.csv}. La enumeración solo se mide hasta \(n = 9\) (permutaciones) y \(n = 20\) (combinaciones) porque después tarda demasiado.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 16\tabcolsep) * \real{0.1590}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 16\tabcolsep) * \real{0.0420}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 16\tabcolsep) * \real{0.1520}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 16\tabcolsep) * \real{0.0730}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 16\tabcolsep) * \real{0.0610}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 16\tabcolsep) * \real{0.1340}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 16\tabcolsep) * \real{0.1100}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 16\tabcolsep) * \real{0.1340}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 16\tabcolsep) * \real{0.1340}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Estructura
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}n
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}N objetos
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Unrank propio (µs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}SymPy (µs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Enumeración propia (µs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}itertools (µs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Operaciones medidas
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Operaciones teóricas
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+combinaciones & 2 & 2 & 1,01 & --- & 1,96 & 0,68 & 2.0 & 2.0 \\
+combinaciones & 4 & 6 & 1,47 & --- & 2,96 & 0,69 & 4.0 & 4.0 \\
+combinaciones & 6 & 20 & 2,06 & --- & 6,95 & 1,13 & 6.0 & 6.0 \\
+combinaciones & 8 & 70 & 2,62 & --- & 13,84 & 1,79 & 7.0 & 8.0 \\
+combinaciones & 10 & 252 & 3,27 & --- & 71,04 & 5,89 & 9.0 & 10.0 \\
+combinaciones & 12 & 924 & 4,11 & --- & 330,36 & 28,47 & 12.0 & 12.0 \\
+combinaciones & 14 & 3 432 & 5,27 & --- & 1120,91 & 84,88 & 14.0 & 14.0 \\
+combinaciones & 16 & 12 870 & 6,28 & --- & 5135,45 & 385,63 & 15.0 & 16.0 \\
+combinaciones & 18 & 48 620 & 7,39 & --- & 21115,29 & 1707,01 & 17.0 & 18.0 \\
+combinaciones & 20 & 184 756 & 8,85 & --- & 79447,06 & 7196,39 & 19.5 & 20.0 \\
+combinaciones & 22 & 705 432 & 10,10 & --- & --- & --- & 22.0 & 22.0 \\
+combinaciones & 24 & 2 704 156 & 8,78 & --- & --- & --- & 23.0 & 24.0 \\
+combinaciones & 26 & 10 400 600 & 10,04 & --- & --- & --- & 26.0 & 26.0 \\
+combinaciones & 28 & 40 116 600 & 14,80 & --- & --- & --- & 28.0 & 28.0 \\
+combinaciones & 30 & 155 117 520 & 24,86 & --- & --- & --- & 29.0 & 30.0 \\
+permutaciones & 1 & 1 & 0,46 & 0,59 & 0,92 & 0,71 & 2.0 & 2.0 \\
+permutaciones & 2 & 2 & 0,60 & 0,73 & 1,65 & 0,75 & 5.0 & 4.5 \\
+permutaciones & 3 & 6 & 0,75 & 0,91 & 4,11 & 1,27 & 8.0 & 7.5 \\
+permutaciones & 4 & 24 & 0,86 & 1,12 & 7,94 & 1,50 & 11.0 & 11.0 \\
+permutaciones & 5 & 120 & 1,04 & 1,38 & 31,26 & 3,74 & 14.0 & 15.0 \\
+permutaciones & 6 & 720 & 1,17 & 1,71 & 168,08 & 18,66 & 19.0 & 19.5 \\
+permutaciones & 7 & 5 040 & 1,32 & 2,07 & 1166,29 & 150,27 & 25.5 & 24.5 \\
+permutaciones & 8 & 40 320 & 1,50 & 2,54 & 8137,22 & 979,70 & 31.0 & 30.0 \\
+permutaciones & 9 & 362 880 & 2,52 & 4,03 & 105791,35 & 15106,26 & 35.5 & 36.0 \\
+permutaciones & 10 & 3 628 800 & 2,54 & 4,03 & --- & --- & 41.0 & 42.5 \\
+permutaciones & 11 & 39 916 800 & 2,88 & 5,04 & --- & --- & 49.5 & 49.5 \\
+permutaciones & 12 & 479 001 600 & 2,12 & 4,55 & --- & --- & 57.5 & 57.0 \\
+permutaciones & 13 & 6 227 020 800 & 2,62 & 6,07 & --- & --- & 66.5 & 65.0 \\
+permutaciones & 14 & 87 178 291 200 & 3,39 & 7,19 & --- & --- & 73.5 & 73.5 \\
+permutaciones & 15 & 1 307 674 368 000 & 4,55 & 10,34 & --- & --- & 83.0 & 82.5 \\
+permutaciones & 16 & 20 922 789 888 000 & 4,71 & 11,53 & --- & --- & 91.5 & 92.0 \\
+permutaciones & 17 & 355 687 428 096 000 & 4,11 & 9,03 & --- & --- & 103.0 & 102.0 \\
+permutaciones & 18 & 6 402 373 705 728 000 & 2,89 & 8,68 & --- & --- & 115.5 & 112.5 \\
+permutaciones & 19 & 121 645 100 408 832 000 & 3,17 & 10,02 & --- & --- & 122.5 & 123.5 \\
+permutaciones & 20 & 2 432 902 008 176 640 000 & 3,32 & 10,95 & --- & --- & 126.0 & 135.0 \\
+\end{longtable}
+
+\endgroup
+
+\textbf{Pendientes log-log} (\nolinkurl{datos/pendientes_loglog.csv}):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 8\tabcolsep) * \real{0.2540}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 8\tabcolsep) * \real{0.3190}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 8\tabcolsep) * \real{0.1760}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 8\tabcolsep) * \real{0.1530}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 8\tabcolsep) * \real{0.0980}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Estructura
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Medida
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Pendiente
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}IC 95 \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}R²
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+permutaciones & t\_unrank frente a n & 0,99 & {[}0,70; 1,27{]} & 0,794 \\
+permutaciones & t\_enumeracion frente a N & 1,01 & {[}0,93; 1,08{]} & 0,998 \\
+combinaciones & t\_unrank frente a n & 1,36 & {[}1,22; 1,51{]} & 0,942 \\
+combinaciones & t\_enumeracion frente a N & 1,03 & {[}0,99; 1,08{]} & 0,995 \\
+\end{longtable}
+
+La pendiente cercana a 1 de la enumeración frente a \(N\) confirma que su costo es proporcional al número de objetos (\(n!\) o \(\binom{n}{k}\), exponencial en \(n\)). El unranking tiene pendiente pequeña frente a \(n\), lo que corresponde a un crecimiento polinomial: H1 se cumple.
+
+\begin{figure}
+\centering
+\includegraphics{fig3_tiempo_por_consulta_permutaciones.png}
+\caption{Tiempo por consulta en permutaciones, con las curvas teóricas superpuestas.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics{fig3b_tiempo_por_consulta_combinaciones.png}
+\caption{Tiempo por consulta en combinaciones.}
+\end{figure}
+
+\section{4. Resultados: uniformidad del muestreo}
+
+Archivos: \nolinkurl{datos/uniformidad_resumen.csv} y \nolinkurl{datos/uniformidad_frecuencias.csv}.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 12\tabcolsep) * \real{0.2910}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 12\tabcolsep) * \real{0.0610}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 12\tabcolsep) * \real{0.1400}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 12\tabcolsep) * \real{0.0770}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 12\tabcolsep) * \real{0.0610}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 12\tabcolsep) * \real{0.0870}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 12\tabcolsep) * \real{0.2830}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Caso
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}N
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Muestras
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}χ²
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}g. l.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Valor p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Decisión
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+permutaciones n=5 & 120 & 100 000 & 122 47 & 119 & 0 395 & no se rechaza la uniformidad \\
+combinaciones C(8 3) & 56 & 100 000 & 67 75 & 55 & 0 116 & no se rechaza la uniformidad \\
+sin consecutivos n=10 k=3 & 56 & 100 000 & 44 70 & 55 & 0 838 & no se rechaza la uniformidad \\
+\end{longtable}
+
+\endgroup
+
+En los tres casos \(p > 0{,}05\), por lo que no se rechaza la uniformidad: H2 se cumple. El resultado coincide con \texttt{scipy.stats.chisquare}.
+
+\begin{figure}
+\centering
+\includegraphics{fig4_uniformidad_chi2.png}
+\caption{Frecuencias observadas frente al valor esperado.}
+\end{figure}
+
+\section{5. Figuras del código Gray}
+
+\begin{figure}
+\centering
+\includegraphics{fig1_gray_hipercubo_Q4.png}
+\caption{El código Gray de 4 bits como recorrido del hipercubo \(Q_4\).}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics{fig2_codigo_barras_binario_vs_gray.png}
+\caption{«Código de barras» de los 64 subconjuntos de \(\{1,\dots,6\}\): 120 cambios en orden binario y 63 en orden Gray.}
+\end{figure}
+
+\section{6. Cómo regenerar todo}
+
+\begin{Verbatim}[breaklines]
+python -m experimentos.ejecutar_todo
+\end{Verbatim}
+
+El comando vuelve a escribir todos los CSV de \nolinkurl{datos/} y las figuras de \nolinkurl{experimentos/figuras/} en menos de un minuto. Los tiempos absolutos dependen de la computadora; las pendientes y las decisiones estadísticas se mantienen.
+
+\end{document}

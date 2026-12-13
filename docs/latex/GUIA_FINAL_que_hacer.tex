@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noquoting,es-nodecimaldot,es-noshorthands,es-tabla]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx,longtable,calc}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{newunicodechar}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{χ}{\ensuremath{\chi}}
+\newunicodechar{Θ}{\ensuremath{\Theta}}
+\newunicodechar{ᵢ}{\ensuremath{_i}}
+\newunicodechar{₄}{\ensuremath{_4}}
+\newunicodechar{⌊}{\ensuremath{\lfloor}}
+\newunicodechar{⌋}{\ensuremath{\rfloor}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{∑}{\ensuremath{\sum}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{∞}{\ensuremath{\infty}}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{₀}{\ensuremath{_0}}
+\newunicodechar{₁}{\ensuremath{_1}}
+\newunicodechar{₂}{\ensuremath{_2}}
+\newunicodechar{₃}{\ensuremath{_3}}
+\newunicodechar{ₖ}{\ensuremath{_k}}
+\newunicodechar{ₙ}{\ensuremath{_n}}
+\newunicodechar{²}{\ensuremath{^2}}
+\newunicodechar{³}{\ensuremath{^3}}
+\newunicodechar{⁹}{\ensuremath{^9}}
+\newunicodechar{⁶}{\ensuremath{^6}}
+\newunicodechar{⁻}{\ensuremath{^-}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{☐}{\ensuremath{\square}}
+\newunicodechar{✓}{\ensuremath{\checkmark}}
+\usepackage{booktabs,array,caption,enumitem,float}
+\floatplacement{figure}{H}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlist{itemsep=1pt,topsep=3pt}
+\graphicspath{{../../experimentos/figuras/}{../capturas/}}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parskip}{3pt plus 1pt}
+\usepackage{fvextra}
+\usepackage{xurl}
+\urlstyle{tt}
+\setcounter{secnumdepth}{0}
+
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{\sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}\else\usebox{\pandoc@box}\fi}
+\makeatother
+\setkeys{Gin}{width=\linewidth,height=0.42\textheight,keepaspectratio}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\addto\captionsspanish{\renewcommand{\figurename}{Figura}}
+\title{Guía final: qué hacer, cómo y quién}
+\author{}
+\date{\normalsize Trabajo final de Estructuras Discretas I · Proyecto 6 · Sustentación:
+jueves 17 de diciembre de 2026}
+\begin{document}
+\maketitle
+\textbf{Estado:} el software y todos los documentos ya están hechos. El artículo y el póster ya tienen los nombres del equipo y el póster ya tiene el logo. Solo quedan las tareas de la sección 2: grabar el video, imprimir el póster, hacer un commit cada uno y ensayar.
+
+\section{1. Qué está listo (y dónde está)}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 4\tabcolsep) * \real{0.3800}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 4\tabcolsep) * \real{0.3200}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Entregable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Archivo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Estado
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1. Software & \texttt{app.py}, \nolinkurl{nucleo/}, \nolinkurl{tests/}, \nolinkurl{experimentos/}, \nolinkurl{datos/}; comprimido en \nolinkurl{entregables/Software_proyecto6.zip} & Listo. 202 pruebas pasan. Falta el video \\
+2. Informe académico & --- & Ya no va (indicación del delegado) \\
+3. Manual de usuario & \nolinkurl{entregables/Manual_de_usuario.pdf} & Listo, sin nombres, 12 capturas numeradas \\
+4. Memoria descriptiva & \nolinkurl{entregables/Memoria_descriptiva.pdf} & Listo, sin nombres. Falta el enlace del video \\
+5. Póster & \nolinkurl{entregables/Poster.pptx} y \texttt{Poster.pdf} (90 × 120 cm) & Con nombres y logo. Falta imprimir \\
+6. Cuaderno de validación & \nolinkurl{entregables/Cuaderno_de_validacion_y_experimentos.pdf} + \nolinkurl{datos/*.csv} & Listo \\
+7. Artículo IEEE & \nolinkurl{entregables/Articulo_IEEE.docx} y \texttt{.pdf} & Listo, con los nombres de los 5 autores \\
+Repositorio & \nolinkurl{https://github.com/frankefer/Trabajo_Final} & Subido. Falta: un commit de cada integrante y dar acceso al docente \\
+\end{longtable}
+
+\section{2. Lo único que falta, y quién lo hace}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 4\tabcolsep) * \real{0.1800}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 4\tabcolsep) * \real{0.6600}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 4\tabcolsep) * \real{0.1600}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Quién
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Tarea
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Cuándo
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Franklin Condori} & En GitHub: \emph{Settings → Collaborators → Add people} y agregar a los otros 4 integrantes. Luego, o hacer el repositorio público (\emph{Settings → General → Change visibility}) o agregar al docente, porque el QR del póster apunta al repositorio & Hoy \\
+\textbf{Todos} & Hacer al menos un commit cada uno (se pide historial de todos). La forma más simple: en GitHub abrir \texttt{README.md}, clic en el lápiz, agregar su nombre en la sección «Equipo» y pulsar \emph{Commit changes} & Lunes \\
+\textbf{Sarahi Chavez} & Revisar \texttt{Poster.pdf} (ya tiene nombres y logo), confirmar con el delegado la medida (90 × 120 cm o A0) e imprimirlo a color & Lunes (imprenta a más tardar el martes) \\
+\textbf{Frank Machaca} & Grabar el video de hasta 5 minutos con el guion de la sección 5 (OBS Studio o la grabadora de Windows con \emph{Win + Alt + R}). Subirlo a YouTube como «No listado» o a Google Drive con acceso por enlace & Martes \\
+\textbf{Kevin Chaña} & Instalar y probar el software en la PC o laptop que se llevará (sección 3). Llevar cargador y, si se puede, una segunda laptop con todo instalado & Martes \\
+\textbf{Franklin Condori} & Pasar el enlace del video para colocarlo en la memoria descriptiva y en el README (o pedírmelo y lo regenero) & Martes \\
+\textbf{Todos} & Leer la sección 6 (preguntas probables) y ensayar la exposición completa con cronómetro al menos dos veces & Miércoles \\
+\end{longtable}
+
+\section{3. Instalar y ejecutar el software (PC de la exposición)}
+
+\begin{enumerate}
+\tightlist
+\item
+  Instalar Python 3.11 o superior desde \texttt{python.org} (marcar «Add Python to PATH»).
+\item
+  Descargar el repositorio (\emph{Code → Download ZIP}) y descomprimirlo, o copiar la carpeta.
+\item
+  Abrir una terminal en la carpeta y ejecutar \texttt{pip\ install\ -r\ requirements.txt}.
+\item
+  Comprobar que todo funciona: \texttt{pytest} (debe decir «202 passed»).
+\item
+  Abrir la aplicación: \texttt{streamlit\ run\ app.py}. Se abre en \nolinkurl{http://localhost:8501} y funciona sin internet.
+\item
+  Para regenerar tablas y figuras: \texttt{python\ -m\ experimentos.ejecutar\_todo} (menos de 1 minuto).
+\end{enumerate}
+
+El día de la exposición, abran la app \textbf{antes} de empezar y dejen ejecutada una vez la validación con n = 8 (tarda 1 segundo). En vivo, usen n = 10 solo si hay 20 segundos libres.
+
+\section{4. Orden de la sustentación (7 minutos + 3 de preguntas)}
+
+Todos deben estar presentes y hablar. Cada uno señala en el póster la sección que explica.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 6\tabcolsep) * \real{0.1200}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 6\tabcolsep) * \real{0.1600}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 6\tabcolsep) * \real{0.2200}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 6\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Tiempo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Quién
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Sección del póster
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Qué decir o hacer
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0:00--1:00 & Franklin Condori & 1 y 2: problema, pregunta e hipótesis & Saludo y presentación del equipo. «Con 20 elementos hay 2,4 trillones de permutaciones; recorrerlas es imposible. El unranking da el objeto número r directamente.» Leer H1 y H2 \\
+1:00--2:30 & Frank Machaca & 3: fundamento matemático & Explicar el ranking como función biyectiva. Fórmula del sistema factorial con CAB: 2·2! + 0·1! + 0·0! = 4. Fórmula combinatoria con \{2, 4, 5\}: C(5, 2) + C(3, 1) = 13 \\
+2:30--4:30 & Kevin Chaña (en la PC) & 6 y 7: software y validación & \textbf{Demostración en vivo:} (1) «Inicio y validación» → Ejecutar validación: todo «Sí». (2) Permutaciones: escribir CAB → rank 4; rango 4 → CAB. (3) Combinaciones: \{2, 4, 5\} → 13. (4) Subconjuntos y Gray: mostrar el «código de barras». (5) Muestreo: Muestrear → p \textgreater{} 0,05 \\
+4:30--5:45 & Kevin Gutierrez & 4 y 8: metodología y resultados & Diseño: 30 repeticiones, semilla 2026, líneas base itertools y SymPy. Señalar la Fig. 1: la enumeración sube como n!, el unranking queda casi plano. «Con n = 9 es unas 42 mil veces más rápido.» χ²: p = 0,395 \\
+5:45--7:00 & Sarahi Chavez & 5, 9 y 10: arquitectura, conclusiones & Arquitectura: núcleo propio sin itertools, interfaz Streamlit, 202 pruebas con pytest e hypothesis. Leer las 3 conclusiones. Mostrar el QR del repositorio. Agradecer \\
+7:00--10:00 & Todos & --- & Preguntas del docente (sección 6). Cualquiera puede ser llamado a explicar una fórmula o una función \\
+\end{longtable}
+
+\section{5. Guion del video (máximo 5 minutos)}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 4\tabcolsep) * \real{0.1200}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 4\tabcolsep) * \real{0.4400}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 4\tabcolsep) * \real{0.4400}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Tiempo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Pantalla
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Narración
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0:00--0:30 & Póster en PDF o pantalla de inicio & Nombre del proyecto, problema y objetivo \\
+0:30--1:30 & Inicio y validación → Ejecutar validación (n = 10) & «Este es el caso de validación mínima: CAB tiene rango 4, \{2, 4, 5\} tiene rango 13 y rank(unrank(r)) = r para todos los rangos hasta n = 10» \\
+1:30--2:30 & Permutaciones y Combinaciones & Mostrar ranking y unranking, el código de Lehmer y la lista ordenada \\
+2:30--3:15 & Subconjuntos y código Gray; Con restricciones & Código Gray: un cambio por paso; hipercubo Q₄; subconjuntos sin consecutivos C(n − k + 1, k) \\
+3:15--3:45 & Muestreo uniforme → Muestrear & «El muestreo por unranking es uniforme: χ² con p mayor que 0,05» \\
+3:45--4:30 & Experimentos → Ejecutar experimento (o terminal: \texttt{python\ -m\ experimentos.ejecutar\_todo}) & Ejecución de un experimento: unranking polinomial frente a enumeración exponencial \\
+4:30--5:00 & Aplicaciones → Variantes de examen & Aplicación práctica y cierre \\
+\end{longtable}
+
+\section{6. Preguntas probables del docente}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.3800}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.6200}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Pregunta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Respuesta corta
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+¿Por qué el ranking es una biyección? & A cada objeto le corresponde una sola posición y cada número de 0 a N − 1 corresponde a un solo objeto; unrank es su inversa (lo comprueban las pruebas: rank(unrank(r)) = r) \\
+¿Qué es el código de Lehmer? & Para cada posición i, dᵢ es cuántos elementos no usados son menores que el de esa posición. Son los dígitos del número en sistema factorial \\
+¿Cómo se obtiene el 13? & Antes de \{2, 4, 5\} están las que empiezan con 1: C(5, 2) = 10, y las que empiezan con \{2, 3\}: C(3, 1) = 3. Total 13 \\
+¿Cuál es la complejidad? & Unranking de permutaciones: Θ(n²) operaciones (2n + n(n − 1)/4 en promedio). Enumerar hasta r: N/2 en promedio, es decir n!/2 \\
+¿Por qué hay C(n − k + 1, k) subconjuntos sin consecutivos? & Restando i al i-ésimo elemento (bᵢ = aᵢ − i) se obtiene una combinación cualquiera de \{1, \ldots, n − k + 1\}, y esa correspondencia es biyectiva \\
+¿Qué es el código Gray? & g(i) = i XOR ⌊i/2⌋. Dos códigos seguidos difieren en un bit; recorre todos los vértices del hipercubo \\
+¿Por qué el muestreo es uniforme? & Si el rango es uniforme y unrank es biyectiva, cada objeto tiene probabilidad 1/N. La prueba χ² lo confirma (p \textgreater{} 0,05) \\
+¿Usaron itertools? & No en el núcleo. itertools y SymPy solo se usan en las pruebas y en los experimentos, como línea base \\
+¿Dónde está la función X? & \nolinkurl{nucleo/permutaciones.py} (rank, unrank, generar), \nolinkurl{nucleo/combinaciones.py}, \nolinkurl{nucleo/gray.py}, \nolinkurl{nucleo/restricciones.py}, \nolinkurl{nucleo/muestreo.py} \\
+\end{longtable}
+
+\section{7. Lista para el jueves}
+
+\begin{itemize}
+\tightlist
+\item[$\square$] Póster impreso a color, con nombres y logo
+\item[$\square$] Laptop con la app abierta y probada, cargador y una segunda laptop de respaldo
+\item[$\square$] Video subido y enlace en la memoria y en el README
+\item[$\square$] Artículo con nombres, en Word y PDF
+\item[$\square$] Repositorio con commits de los 5 y acceso para el docente
+\item[$\square$] Manual, memoria y cuaderno en PDF entregados
+\item[$\square$] Exposición ensayada; vestimenta formal; los 5 presentes
+\end{itemize}
+
+\end{document}

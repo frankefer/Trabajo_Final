@@ -106,6 +106,7 @@ Incluye los casos de validación mínima del enunciado (rangos desde 0):
 | Artículo (plantilla IEEE) | `entregables/Articulo_IEEE.docx` y `.pdf` |
 | Póster (90 × 120 cm) | `entregables/Poster.pptx` y `.pdf` |
 | Software comprimido | `entregables/Software_proyecto6.zip` |
+| Fuentes LaTeX de los PDF (manual, memoria, cuaderno y guías) | `docs/latex/*.tex` |
 | Video de demostración | [pegar aquí el enlace del video] |
 
 ## Equipo

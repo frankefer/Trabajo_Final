@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noquoting,es-nodecimaldot,es-noshorthands,es-tabla]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx,longtable,calc}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{newunicodechar}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{χ}{\ensuremath{\chi}}
+\newunicodechar{Θ}{\ensuremath{\Theta}}
+\newunicodechar{ᵢ}{\ensuremath{_i}}
+\newunicodechar{₄}{\ensuremath{_4}}
+\newunicodechar{⌊}{\ensuremath{\lfloor}}
+\newunicodechar{⌋}{\ensuremath{\rfloor}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{∑}{\ensuremath{\sum}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{∞}{\ensuremath{\infty}}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{₀}{\ensuremath{_0}}
+\newunicodechar{₁}{\ensuremath{_1}}
+\newunicodechar{₂}{\ensuremath{_2}}
+\newunicodechar{₃}{\ensuremath{_3}}
+\newunicodechar{ₖ}{\ensuremath{_k}}
+\newunicodechar{ₙ}{\ensuremath{_n}}
+\newunicodechar{²}{\ensuremath{^2}}
+\newunicodechar{³}{\ensuremath{^3}}
+\newunicodechar{⁹}{\ensuremath{^9}}
+\newunicodechar{⁶}{\ensuremath{^6}}
+\newunicodechar{⁻}{\ensuremath{^-}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{☐}{\ensuremath{\square}}
+\newunicodechar{✓}{\ensuremath{\checkmark}}
+\usepackage{booktabs,array,caption,enumitem,float}
+\floatplacement{figure}{H}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlist{itemsep=1pt,topsep=3pt}
+\graphicspath{{../../experimentos/figuras/}{../capturas/}}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parskip}{3pt plus 1pt}
+\usepackage{fvextra}
+\usepackage{xurl}
+\urlstyle{tt}
+\setcounter{secnumdepth}{0}
+
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{\sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}\else\usebox{\pandoc@box}\fi}
+\makeatother
+\setkeys{Gin}{width=\linewidth,height=0.42\textheight,keepaspectratio}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\addto\captionsspanish{\renewcommand{\figurename}{Figura}}
+\title{Guía del equipo: de qué trata el proyecto}
+\author{}
+\date{\normalsize Trabajo final de Estructuras Discretas I · Proyecto 6: ranking,
+unranking y generación ordenada de objetos combinatorios}
+\begin{document}
+\maketitle
+\section{1. La idea central}
+
+Cada objeto de una lista ordenada tiene un número de posición, llamado \textbf{rango}, y ese número se puede calcular con una fórmula sin recorrer la lista. Los rangos se cuentan desde 0.
+
+\textbf{Ejemplo.} Las permutaciones de A, B y C, en orden alfabético, son 6:
+
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 12\tabcolsep) * \real{0.3450}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 12\tabcolsep) * \real{0.1090}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 12\tabcolsep) * \real{0.1090}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 12\tabcolsep) * \real{0.1090}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 12\tabcolsep) * \real{0.1090}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 12\tabcolsep) * \real{0.1090}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 12\tabcolsep) * \real{0.1090}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Rango
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}4
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}5
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Permutación & ABC & ACB & BAC & BCA & CAB & CBA \\
+\end{longtable}
+
+\endgroup
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Ranking}: se da el objeto y se obtiene su posición. El rango de CAB es 4.
+\item
+  \textbf{Unranking}: se da la posición y se obtiene el objeto. El objeto de la posición 4 es CAB.
+\item
+  \textbf{Generación ordenada}: se produce la lista completa en orden, uno por uno.
+\end{itemize}
+
+\textbf{Por qué importa.} Con 20 elementos hay \(20! \approx 2{,}4 \times 10^{18}\) permutaciones. Recorrerlas para encontrar la número un millón es imposible en la práctica; con unranking se calcula directamente, en microsegundos. Esto sirve para generar casos de prueba, sacar muestras al azar sin sesgo, comprimir datos y crear variantes de examen o contraseñas.
+
+Formalmente, el ranking es una \textbf{función biyectiva} entre los \(N\) objetos y el conjunto \(\{0, 1, \dots, N-1\}\), y el unranking es su función inversa.
+
+\section{2. Las fórmulas que hay que saber}
+
+\subsection{Permutaciones: sistema factorial (código de Lehmer)}
+
+Para cada posición \(i\) se cuenta cuántos elementos aún no usados son menores que el que está en esa posición; ese número es \(d_i\). Entonces
+
+\[\operatorname{rank}(\pi) = \sum_{i=0}^{n-1} d_i\,(n-1-i)!\]
+
+Para CAB: C tiene 2 menores sin usar (A y B), A tiene 0 y B tiene 0, así que
+
+\[\operatorname{rank}(\text{CAB}) = 2\cdot 2! + 0\cdot 1! + 0\cdot 0! = 4.\]
+
+\subsection{Combinaciones: sistema combinatorio}
+
+Antes de \(\{2,4,5\}\), entre las combinaciones de 3 elementos de \(\{1,\dots,6\}\), están las que empiezan con 1, que son \(\binom{5}{2} = 10\), y las que empiezan con \(\{2,3\}\), que son \(\binom{3}{1} = 3\). Por lo tanto
+
+\[\operatorname{rank}(\{2,4,5\}) = \binom{5}{2} + \binom{3}{1} = 10 + 3 = 13.\]
+
+\subsection{Código Gray}
+
+\[g(i) = i \oplus \left\lfloor i/2 \right\rfloor\]
+
+Dos códigos seguidos difieren en un solo bit. Recorrer los códigos de 4 bits en este orden es recorrer todos los vértices del hipercubo \(Q_4\) sin repetir.
+
+\subsection{Restricciones}
+
+Los subconjuntos de \(k\) elementos de \(\{1,\dots,n\}\) sin números consecutivos son \(\binom{n-k+1}{k}\): si al elemento \(i\)-ésimo se le resta \(i\) (\(b_i = a_i - i\)), se obtiene una combinación cualquiera de \(\{1,\dots,n-k+1\}\), y esa correspondencia es biyectiva.
+
+\section{3. Las estructuras que cubre el software}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 4\tabcolsep) * \real{0.3800}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 4\tabcolsep) * \real{0.2200}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 4\tabcolsep) * \real{0.4000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Estructura
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Cuántas hay
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Ejemplo con n = 3
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Permutaciones & \(n!\) & ABC, ACB, BAC, \ldots{} \\
+Combinaciones de \(k\) elementos & \(\binom{n}{k}\) & \(\{1,2\}, \{1,3\}, \{2,3\}\) \\
+Subconjuntos & \(2^n\) & \(\varnothing, \{1\}, \{1,2\}, \dots\) \\
+Permutaciones con repetición & \(n^k\) & AA, AB, BA, \ldots{} \\
+Combinaciones con repetición & \(\binom{n+k-1}{k}\) & \(\{1,1\}, \{1,2\}, \dots\) \\
+Código Gray & \(2^n\) & 000, 001, 011, 010, \ldots{} \\
+Subconjuntos sin consecutivos & \(\binom{n-k+1}{k}\) & con \(n=5\), \(k=2\): \(\{1,3\}, \{1,4\}, \dots\) \\
+\end{longtable}
+
+Todo esto viene de la Unidad II del curso (principio de multiplicación, permutaciones y combinaciones con y sin repetición, combinaciones con restricciones) y se apoya en la Unidad I (funciones biyectivas).
+
+\section{4. Validación mínima que exige el enunciado}
+
+\begin{itemize}
+\tightlist
+\item
+  El rango de CAB entre las permutaciones de ABC es 4.
+\item
+  El rango de \(\{2,4,5\}\) entre las combinaciones de 3 elementos de \(\{1,\dots,6\}\) es 13.
+\item
+  Para \(n \le 10\), \(\operatorname{rank}(\operatorname{unrank}(r)) = r\) para todos los rangos.
+\end{itemize}
+
+El software lo comprueba en la sección «Inicio y validación» y en las 202 pruebas automáticas.
+
+\section{5. Hipótesis del experimento}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{H1.} El unranking directo tarda un tiempo polinomial en \(n\), mientras que recorrer la lista crece con el número de objetos \(N\).
+\item
+  \textbf{H2.} El muestreo por unranking de un rango uniforme es uniforme; se comprueba con la prueba \(\chi^2\) sobre \(10^5\) muestras.
+\end{itemize}
+
+Las dos se cumplen: la pendiente log-log de la enumeración frente a \(N\) es 1,01, el unranking con \(n = 9\) es unas 42 000 veces más rápido que enumerar, y los valores \(p\) de \(\chi^2\) son 0,395; 0,116 y 0,838, todos mayores que 0,05.
+
+\section{6. Qué debe saber explicar cada integrante, sin leer}
+
+\begin{itemize}
+\tightlist
+\item[$\square$] Qué es el rango y por qué el ranking es una función biyectiva.
+\item[$\square$] Cómo sale el 4 de CAB con el sistema factorial.
+\item[$\square$] Cómo sale el 13 de \(\{2,4,5\}\).
+\item[$\square$] Las fórmulas de conteo: \(n!\), \(\binom{n}{k}\), \(2^n\), \(n^k\) y \(\binom{n+k-1}{k}\).
+\item[$\square$] Qué es el código Gray y cómo se calcula.
+\item[$\square$] Las hipótesis y lo que muestra la figura de tiempos.
+\item[$\square$] Cómo ejecutar un caso de validación en vivo desde la interfaz.
+\end{itemize}
+
+El orden de la exposición, quién hace qué y lo que falta están en \nolinkurl{entregables/GUIA_FINAL_que_hacer.pdf}.
+
+\end{document}

@@ -1,0 +1,406 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noquoting,es-nodecimaldot,es-noshorthands,es-tabla]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx,longtable,calc}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{newunicodechar}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{χ}{\ensuremath{\chi}}
+\newunicodechar{Θ}{\ensuremath{\Theta}}
+\newunicodechar{ᵢ}{\ensuremath{_i}}
+\newunicodechar{₄}{\ensuremath{_4}}
+\newunicodechar{⌊}{\ensuremath{\lfloor}}
+\newunicodechar{⌋}{\ensuremath{\rfloor}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{∑}{\ensuremath{\sum}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{∞}{\ensuremath{\infty}}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{₀}{\ensuremath{_0}}
+\newunicodechar{₁}{\ensuremath{_1}}
+\newunicodechar{₂}{\ensuremath{_2}}
+\newunicodechar{₃}{\ensuremath{_3}}
+\newunicodechar{ₖ}{\ensuremath{_k}}
+\newunicodechar{ₙ}{\ensuremath{_n}}
+\newunicodechar{²}{\ensuremath{^2}}
+\newunicodechar{³}{\ensuremath{^3}}
+\newunicodechar{⁹}{\ensuremath{^9}}
+\newunicodechar{⁶}{\ensuremath{^6}}
+\newunicodechar{⁻}{\ensuremath{^-}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{☐}{\ensuremath{\square}}
+\newunicodechar{✓}{\ensuremath{\checkmark}}
+\usepackage{booktabs,array,caption,enumitem,float}
+\floatplacement{figure}{H}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlist{itemsep=1pt,topsep=3pt}
+\graphicspath{{../../experimentos/figuras/}{../capturas/}}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parskip}{3pt plus 1pt}
+\usepackage{fvextra}
+\usepackage{xurl}
+\urlstyle{tt}
+\setcounter{secnumdepth}{0}
+
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{\sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}\else\usebox{\pandoc@box}\fi}
+\makeatother
+\setkeys{Gin}{width=\linewidth,height=0.42\textheight,keepaspectratio}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\addto\captionsspanish{\renewcommand{\figurename}{Captura}}
+\title{Manual de usuario}
+\author{}
+\date{\normalsize Sistema de ranking, unranking y generación ordenada de objetos
+combinatorios · Estructuras Discretas I · Proyecto 6 · Versión 1.0,
+diciembre de 2026}
+\begin{document}
+\maketitle
+\section{1. Introducción y propósito del sistema}
+
+Este sistema permite trabajar con \textbf{objetos combinatorios}: permutaciones, combinaciones, subconjuntos, códigos Gray y sus variantes con repetición o con restricciones. Todos ellos se pueden ordenar en una lista, y cada objeto ocupa una posición llamada \textbf{rango}, contada desde 0.
+
+Con el sistema usted puede:
+
+\begin{itemize}
+\tightlist
+\item
+  obtener la posición de un objeto (\textbf{ranking});
+\item
+  obtener el objeto que ocupa una posición (\textbf{unranking}) sin recorrer la lista;
+\item
+  ver la lista completa en orden;
+\item
+  sacar objetos al azar con la misma probabilidad para todos;
+\item
+  generar variantes de examen y calcular cuántas contraseñas son posibles;
+\item
+  repetir los experimentos que comparan la velocidad del sistema con la de otras herramientas.
+\end{itemize}
+
+No hace falta saber programar: todo se maneja con cuadros de texto, deslizadores y botones.
+
+\section{2. Requisitos e instalación}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.3000}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.7000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Requisito
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Detalle
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Sistema operativo & Windows 10 u 11, macOS o Linux \\
+Python & Versión 3.11 o superior (descargar de \texttt{python.org}; en Windows marque «Add Python to PATH» al instalar) \\
+Navegador & Chrome, Edge o Firefox actualizado \\
+Conexión a internet & Solo para la instalación. Después el sistema funciona sin conexión \\
+\end{longtable}
+
+\textbf{Pasos de instalación} (una sola vez):
+
+\begin{enumerate}
+\item
+  Copie la carpeta del sistema a su computadora, o descárguela del repositorio.
+\item
+  Abra una terminal en esa carpeta. En Windows: abra la carpeta, escriba \texttt{cmd} en la barra de dirección y presione Enter.
+\item
+  Escriba el siguiente comando y presione Enter:
+
+\begin{Verbatim}[breaklines]
+pip install -r requirements.txt
+\end{Verbatim}
+
+  Espere a que termine (de 1 a 3 minutos).
+\end{enumerate}
+
+\section{3. Ejecución de la aplicación}
+
+\begin{enumerate}
+\item
+  En la misma terminal escriba:
+
+\begin{Verbatim}[breaklines]
+streamlit run app.py
+\end{Verbatim}
+\item
+  El navegador se abre solo en la dirección \nolinkurl{http://localhost:8501}. Si no se abre, escriba esa dirección en el navegador.
+\item
+  Para cerrar el sistema, vuelva a la terminal y presione \texttt{Ctrl\ +\ C}.
+\end{enumerate}
+
+\section{4. Pantalla principal}
+
+La pantalla tiene dos zonas:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Menú (izquierda):} lista de las nueve secciones. Haga clic en una para abrirla.
+\item
+  \textbf{Área de trabajo (derecha):} muestra la sección elegida, con sus datos de entrada, resultados y gráficos.
+\end{itemize}
+
+\begin{figure}
+\centering
+\includegraphics{01_pantalla_principal.png}
+\caption{Pantalla principal. A la izquierda, el menú; a la derecha, la sección «Inicio y validación» con las fórmulas del sistema.}
+\end{figure}
+
+\section{5. Uso de cada funcionalidad}
+
+\subsection{5.1 Inicio y validación}
+
+Comprueba que el sistema calcula correctamente los casos de referencia del curso.
+
+\begin{enumerate}
+\tightlist
+\item
+  Con el deslizador elija hasta qué tamaño \(n\) se comprueba que \(\operatorname{rank}(\operatorname{unrank}(r)) = r\). Con \(n = 10\) se revisan 3 628 800 permutaciones y tarda unos 20 segundos.
+\item
+  Presione \textbf{Ejecutar validación}.
+\item
+  Se muestra una tabla con el valor teórico, el valor del sistema y si coinciden. Al final aparece un mensaje verde si todos los casos coinciden.
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics{02_validacion.png}
+\caption{Resultado de la validación: todos los casos coinciden (rango de CAB = 4, rango de \{2, 4, 5\} = 13 y rank(unrank(r)) = r hasta n = 10).}
+\end{figure}
+
+\subsection{5.2 Permutaciones}
+
+\begin{enumerate}
+\tightlist
+\item
+  En \textbf{Elementos del conjunto} escriba los elementos separados por comas, por ejemplo \texttt{A,\ B,\ C}.
+\item
+  El sistema muestra el total de permutaciones, \(n!\).
+\item
+  \textbf{Ranking:} escriba una permutación (por ejemplo \texttt{C,\ A,\ B} o \texttt{CAB}). Se muestra su rango y el detalle del cálculo con el código de Lehmer.
+\item
+  \textbf{Unranking:} escriba un rango o use los botones + y −. Se muestra la permutación de esa posición.
+\item
+  Abra \textbf{Ver la lista ordenada} para ver todas las permutaciones con su rango (hasta 5000).
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics{03_permutaciones.png}
+\caption{Sección de permutaciones: el rango de CAB es 4 y el objeto de rango 4 es CAB.}
+\end{figure}
+
+\subsection{5.3 Combinaciones}
+
+\begin{enumerate}
+\tightlist
+\item
+  Escriba los elementos del conjunto (por ejemplo \texttt{1,\ 2,\ 3,\ 4,\ 5,\ 6}).
+\item
+  Con el deslizador elija \(k\), el tamaño de cada combinación. Se muestra el total \(\binom{n}{k}\).
+\item
+  En \textbf{Ranking} escriba una combinación separada por comas; en \textbf{Unranking}, un rango.
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics{04_combinaciones.png}
+\caption{Sección de combinaciones: el rango de \{2, 4, 5\} entre las 3-combinaciones de \{1, \ldots, 6\} es 13.}
+\end{figure}
+
+\subsection{5.4 Subconjuntos y código Gray}
+
+\begin{enumerate}
+\tightlist
+\item
+  Elija \(n\) con el deslizador (de 1 a 10).
+\item
+  La tabla muestra cada posición con su número binario, su subconjunto, su código Gray y el subconjunto que le corresponde.
+\item
+  Los dos gráficos en negro y blanco («código de barras») comparan el orden binario con el orden Gray: en Gray cambia un solo elemento por paso.
+\item
+  Más abajo se dibuja el recorrido del hipercubo \(Q_4\) y hay una calculadora de \(g(i) = i \oplus \lfloor i/2 \rfloor\).
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics{05_subconjuntos_gray.png}
+\caption{Sección de subconjuntos y código Gray, con la tabla, el «código de barras» y el hipercubo.}
+\end{figure}
+
+\subsection{5.5 Con repetición}
+
+\begin{enumerate}
+\tightlist
+\item
+  Escriba los símbolos o tipos (por ejemplo \texttt{A,\ B,\ C}) y elija \(k\).
+\item
+  A la izquierda, \textbf{permutaciones con repetición} (\(n^k\) palabras); a la derecha, \textbf{combinaciones con repetición} (\(\binom{n+k-1}{k}\) multiconjuntos).
+\item
+  En cada lado escriba un rango para ver el objeto y la comprobación «rank de vuelta».
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics{06_con_repeticion.png}
+\caption{Sección de permutaciones y combinaciones con repetición.}
+\end{figure}
+
+\subsection{5.6 Con restricciones}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Sin consecutivos:} elija \(n\) y \(k\). Se muestra el total \(\binom{n-k+1}{k}\), la comprobación por fuerza bruta y la lista.
+\item
+  \textbf{Mínimo por grupo:} edite la tabla de grupos (nombre, cantidad de elementos y mínimo) haciendo doble clic en una celda. Puede agregar filas al final. Elija \(k\), el total a elegir, y escriba un rango para ver una selección.
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics{07_con_restricciones.png}
+\caption{Sección de generación con restricciones.}
+\end{figure}
+
+\subsection{5.7 Muestreo uniforme}
+
+\begin{enumerate}
+\tightlist
+\item
+  Elija la estructura, \(n\), \(k\) (si corresponde), la cantidad de muestras y la semilla. Con la misma semilla siempre se obtiene el mismo resultado.
+\item
+  Presione \textbf{Muestrear}.
+\item
+  El gráfico muestra cuántas veces salió cada objeto y la línea naranja el valor esperado. Debajo aparece el resultado de la prueba \(\chi^2\): si \(p > 0{,}05\), el muestreo es uniforme.
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics{08_muestreo.png}
+\caption{Muestreo de 100 000 permutaciones de 5 elementos: p = 0,395, no se rechaza la uniformidad.}
+\end{figure}
+
+\subsection{5.8 Aplicaciones}
+
+\textbf{Variantes de examen.} Edite la tabla: un tema por fila, sus preguntas separadas por punto y coma, y cuántas elegir. Marque si también se cambia el orden. Elija cuántas variantes generar y la semilla. Presione \textbf{Descargar CSV} para guardarlas.
+
+\begin{figure}
+\centering
+\includegraphics{09_variantes_examen.png}
+\caption{Generación de variantes de examen.}
+\end{figure}
+
+\textbf{Contraseñas.} Elija los tipos de símbolos, la longitud y la velocidad del atacante. Se muestra el tamaño del espacio \(A^L\), el tiempo promedio de un ataque de fuerza bruta y un gráfico según la longitud.
+
+\begin{figure}
+\centering
+\includegraphics{10_contrasenas.png}
+\caption{Cálculo del espacio de contraseñas.}
+\end{figure}
+
+\subsection{5.9 Experimentos}
+
+\begin{enumerate}
+\tightlist
+\item
+  Elija la estructura, las repeticiones por tamaño y el \(n\) máximo para enumerar.
+\item
+  Presione \textbf{Ejecutar experimento} (tarda de 10 a 60 segundos).
+\item
+  El primer gráfico compara el tiempo del unranking con el de recorrer la lista (escala logarítmica). El segundo compara las operaciones contadas con el valor teórico.
+\item
+  Presione \textbf{Descargar datos (CSV)} para guardar las mediciones. Debajo se muestran las figuras ya generadas.
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics{11_experimentos.png}
+\caption{Sección de experimentos después de ejecutarlos.}
+\end{figure}
+
+\section{6. Carga de datos y exportación de resultados}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.3200}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.6800}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Qué
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Cómo
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Ingresar un conjunto & Escriba los elementos separados por comas o espacios. Si todos son números, se tratan como números \\
+Editar tablas (grupos, banco de preguntas) & Doble clic en la celda; para agregar una fila, use la fila vacía al final \\
+Descargar variantes de examen & Botón \textbf{Descargar CSV} en Aplicaciones \\
+Descargar mediciones & Botón \textbf{Descargar datos (CSV)} en Experimentos \\
+Regenerar todas las tablas y figuras & En la terminal: \texttt{python\ -m\ experimentos.ejecutar\_todo}. Los CSV quedan en \nolinkurl{datos/} y las figuras en \nolinkurl{experimentos/figuras/} \\
+\end{longtable}
+
+\section{7. Mensajes de error frecuentes y su solución}
+
+\begin{figure}
+\centering
+\includegraphics{12_mensaje_error.png}
+\caption{Ejemplo de mensaje de error: la permutación usa un elemento que no está en el conjunto.}
+\end{figure}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.4200}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.5800}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Mensaje o problema
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Solución
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+«la permutación debe usar exactamente los elementos del conjunto» & Revise que la permutación tenga los mismos elementos que el conjunto, sin faltar ni sobrar \\
+«la combinación debe tener k elementos» & Escriba tantos elementos como indica el deslizador \(k\) \\
+«el elemento \ldots{} no está en el conjunto» & Corrija el elemento o agréguelo al conjunto \\
+«hay elementos repetidos en el conjunto» & Quite los elementos repetidos \\
+«en «tema» no se pueden elegir \ldots{} preguntas» & En el banco de preguntas, la cantidad a elegir no puede superar las preguntas del tema \\
+\texttt{pip} o \texttt{python} «no se reconoce como un comando» & Reinstale Python marcando «Add Python to PATH», o use \texttt{py\ -m\ pip} y \texttt{py\ -m\ streamlit\ run\ app.py} \\
+El navegador no se abre & Abra manualmente \nolinkurl{http://localhost:8501} \\
+«Port 8501 is already in use» & Cierre la otra ventana del sistema o use \texttt{streamlit\ run\ app.py\ -\/-server.port\ 8502} \\
+\end{longtable}
+
+\section{8. Preguntas frecuentes}
+
+\textbf{¿Por qué los rangos empiezan en 0?} Así la correspondencia es con \(\{0, 1, \dots, N-1\}\), que es la convención del curso y del enunciado.
+
+\textbf{¿Hasta qué tamaño funciona?} Rank y unrank funcionan con conjuntos grandes (por ejemplo 20 elementos, con \(20! \approx 2{,}4 \times 10^{18}\) permutaciones). Las listas en pantalla se limitan a 5000 objetos.
+
+\textbf{¿Qué es la semilla?} Un número que fija el azar. Con la misma semilla se obtienen las mismas muestras, lo que permite repetir un resultado.
+
+\textbf{¿Necesito internet?} Solo para instalar. Luego el sistema funciona sin conexión.
+
+\textbf{¿Dónde están los datos de los experimentos?} En la carpeta \nolinkurl{datos/}, en formato CSV, que se abre con Excel.
+
+\end{document}

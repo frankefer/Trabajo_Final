@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noquoting,es-nodecimaldot,es-noshorthands,es-tabla]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx,longtable,calc}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{newunicodechar}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{χ}{\ensuremath{\chi}}
+\newunicodechar{Θ}{\ensuremath{\Theta}}
+\newunicodechar{ᵢ}{\ensuremath{_i}}
+\newunicodechar{₄}{\ensuremath{_4}}
+\newunicodechar{⌊}{\ensuremath{\lfloor}}
+\newunicodechar{⌋}{\ensuremath{\rfloor}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{∑}{\ensuremath{\sum}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{∞}{\ensuremath{\infty}}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{₀}{\ensuremath{_0}}
+\newunicodechar{₁}{\ensuremath{_1}}
+\newunicodechar{₂}{\ensuremath{_2}}
+\newunicodechar{₃}{\ensuremath{_3}}
+\newunicodechar{ₖ}{\ensuremath{_k}}
+\newunicodechar{ₙ}{\ensuremath{_n}}
+\newunicodechar{²}{\ensuremath{^2}}
+\newunicodechar{³}{\ensuremath{^3}}
+\newunicodechar{⁹}{\ensuremath{^9}}
+\newunicodechar{⁶}{\ensuremath{^6}}
+\newunicodechar{⁻}{\ensuremath{^-}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{☐}{\ensuremath{\square}}
+\newunicodechar{✓}{\ensuremath{\checkmark}}
+\usepackage{booktabs,array,caption,enumitem,float}
+\floatplacement{figure}{H}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlist{itemsep=1pt,topsep=3pt}
+\graphicspath{{../../experimentos/figuras/}{../capturas/}}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parskip}{3pt plus 1pt}
+\usepackage{fvextra}
+\usepackage{xurl}
+\urlstyle{tt}
+\setcounter{secnumdepth}{0}
+
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{\sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}\else\usebox{\pandoc@box}\fi}
+\makeatother
+\setkeys{Gin}{width=\linewidth,height=0.42\textheight,keepaspectratio}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\addto\captionsspanish{\renewcommand{\figurename}{Figura}}
+\title{Memoria descriptiva}
+\author{}
+\date{\normalsize Ficha técnica · Estructuras Discretas I (070234) · Semestre 2026-2 ·
+Proyecto 6}
+\begin{document}
+\maketitle
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.2800}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.7200}}@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Nombre del sistema & RankComb: sistema de ranking, unranking y generación ordenada de objetos combinatorios \\
+Equipo & Equipo del proyecto 6, Escuela Profesional de Ingeniería de Software y Sistemas, Universidad Nacional de Juliaca \\
+Versión & 1.0 · diciembre de 2026 \\
+\end{longtable}
+
+\section{Problema que resuelve}
+
+Muchas tareas de ingeniería de software necesitan un objeto combinatorio concreto sin generar todos los demás: el caso de prueba número \(r\), una muestra al azar sin sesgo o la variante 3517 de un examen. Recorrer la lista no es viable: con 20 elementos hay \(20! \approx 2{,}4 \times 10^{18}\) permutaciones. El sistema calcula la posición de un objeto en su lista ordenada y el objeto de una posición dada, directamente.
+
+\section{Objetivo general}
+
+Desarrollar un software en Python que implemente, valide y mida experimentalmente algoritmos de ranking, unranking y generación ordenada para permutaciones, combinaciones, subconjuntos, código Gray y sus variantes con repetición y con restricciones.
+
+\section{Fundamento matemático}
+
+El ranking es una función biyectiva entre los \(N\) objetos y \(\{0, \dots, N-1\}\) que respeta el orden lexicográfico. Para permutaciones se usa el sistema factorial (código de Lehmer) y para combinaciones el sistema combinatorio:
+
+\[\operatorname{rank}(\pi) = \sum_{i=0}^{n-1} d_i\,(n-1-i)! \quad\quad \operatorname{rank}(a) = \sum_{i=0}^{k-1} \sum_{j=a_{i-1}+1}^{a_i-1} \binom{n-1-j}{k-1-i}\]
+
+Los conteos \(n!\), \(\binom{n}{k}\), \(2^n\), \(n^k\) y \(\binom{n+k-1}{k}\) salen de los principios de multiplicación y de combinaciones con y sin repetición. El código Gray usa \(g(i) = i \oplus \lfloor i/2 \rfloor\), y los subconjuntos sin consecutivos se cuentan con la biyección \(b_i = a_i - i\), que da \(\binom{n-k+1}{k}\).
+
+\section{Módulos y funcionalidades principales}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.2600}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.7400}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Módulo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Funcionalidad
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Permutaciones & Generación lexicográfica sin \texttt{itertools}, rank y unrank por sistema factorial \\
+Combinaciones & Generación lexicográfica, rank y unrank por sistema combinatorio \\
+Subconjuntos y Gray & Orden binario, código Gray reflejado, su rango y recorrido del hipercubo \(Q_n\) \\
+Con repetición & Permutaciones (\(n^k\)) y combinaciones (\(\binom{n+k-1}{k}\)) con repetición \\
+Restricciones & Subconjuntos sin consecutivos y selecciones con mínimo por grupo \\
+Muestreo & Muestreo uniforme por unranking con semilla fija y prueba \(\chi^2\) \\
+Aplicaciones & Variantes de examen (\(\prod_t \binom{n_t}{k_t} \cdot K!\)) y espacio de contraseñas (\(A^L\)) \\
+Experimentos & Tiempo por consulta, conteo de operaciones, uniformidad, CSV y figuras con un solo comando \\
+\end{longtable}
+
+\section{Arquitectura y tecnologías}
+
+\begin{figure}
+\centering
+\includegraphics{fig0_arquitectura.png}
+\caption{Arquitectura del sistema.}
+\end{figure}
+
+\textbf{Tecnologías:} Python 3.11+ (núcleo solo con biblioteca estándar), Streamlit y Plotly (interfaz), matplotlib (figuras a 300 dpi), pandas y SciPy (experimentos y estadística), pytest e hypothesis (pruebas), itertools y SymPy (líneas base de contraste).
+
+\section{Resultados principales}
+
+\textbf{Validación:} el sistema reproduce exactamente todos los casos mínimos: \(\operatorname{rank}(\text{CAB}) = 4\), \(\operatorname{rank}(\{2,4,5\}) = 13\) y \(\operatorname{rank}(\operatorname{unrank}(r)) = r\) para todos los rangos con \(n \le 10\) (3 628 800 permutaciones). Las 202 pruebas automáticas pasan, incluido el contraste con \texttt{itertools} y SymPy.
+
+\textbf{Experimento:} con 30 repeticiones por tamaño y semilla 2026, el tiempo de unranking crece de forma polinomial (pendiente log-log frente a \(n\) de 0,99 en permutaciones y 1,36 en combinaciones), mientras que la enumeración crece en proporción al número de objetos (pendiente frente a \(N\) de 1,01 y 1,03). Con \(n = 9\) el unranking es unas 42 002 veces más rápido que recorrer la lista; con \(n = 20\) responde en 3.3 µs. El muestreo por unranking es uniforme: con \(10^5\) muestras, \(p = 0{{,}}395\), \(0{{,}}116\) y \(0{{,}}838\) en la prueba \(\chi^2\).
+
+\section{Enlaces}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.2800}}
+  >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.7200}}@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Repositorio & \nolinkurl{https://github.com/frankefer/Trabajo_Final} \\
+Video de demostración & {[}pegar aquí el enlace del video{]} \\
+\end{longtable}
+
+\end{document}
