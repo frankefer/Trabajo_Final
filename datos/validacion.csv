@@ -1,0 +1,8 @@
+caso,teorico,software,coincide
+Rango de CAB entre las permutaciones de ABC,4,4,Sí
+"Rango de {2, 4, 5} entre las 3-combinaciones de {1, …, 6}",13,13,Sí
+unrank(4) entre las permutaciones de ABC,CAB,CAB,Sí
+"unrank(13) entre las 3-combinaciones de {1, …, 6}","(2, 4, 5)","(2, 4, 5)",Sí
+"rank(unrank(r)) = r en permutaciones, n ≤ 10",se cumple,se cumple,Sí
+"rank(unrank(r)) = r en combinaciones, n ≤ 10",se cumple,se cumple,Sí
+"Subconjuntos de {1, …, 10} de 3 elementos sin consecutivos: C(8, 3)",56,56,Sí

@@ -1,0 +1,14 @@
+# Núcleo: solo biblioteca estándar de Python (3.11 o superior).
+# Interfaz y gráficos
+streamlit==1.68.0
+plotly==7.2.0
+matplotlib==3.11.2
+pandas==3.0.5
+numpy==2.5.3
+# Estadística de los experimentos (χ², regresión log-log)
+scipy==1.18.1
+# Pruebas
+pytest==9.1.1
+hypothesis==6.173.2
+# Librería de referencia para el contraste (no se usa en el núcleo)
+sympy==1.14.0

@@ -1,0 +1,4 @@
+caso,objetos,muestras,esperado_por_objeto,chi2,grados_libertad,valor_p,chi2_scipy,valor_p_scipy,decision
+permutaciones n=5,120,100000,833.3333333333334,122.4656,119,0.3952643018297063,122.4656,0.3952643018297063,no se rechaza la uniformidad
+"combinaciones C(8,3)",56,100000,1785.7142857142858,67.75072,55,0.11600011744617245,67.75072,0.11600011744617245,no se rechaza la uniformidad
+sin consecutivos n=10 k=3,56,100000,1785.7142857142858,44.69888,55,0.8380658296060538,44.69888,0.8380658296060538,no se rechaza la uniformidad
