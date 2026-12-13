@@ -118,7 +118,9 @@ Incluye los casos de validación mínima del enunciado (rangos desde 0):
 ## Equipo
 
 <!-- Cada integrante agrega su nombre en una línea y hace commit. -->
-- 
+- HOLAAA, ESTE ES UN EJMPLO
+- DSAFASF
+- DFGDFG
 
 ## Uso de IA
 
