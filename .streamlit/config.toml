@@ -5,4 +5,15 @@ toolbarMode = "minimal"
 gatherUsageStats = false
 
 [theme]
+base = "light"
 primaryColor = "#1e40af"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f7fa"
+textColor = "#191919"
+borderColor = "#e3e6eb"
+showWidgetBorder = true
+baseRadius = "0.5rem"
+chartCategoricalColors = ["#257de0", "#f47230", "#00b894", "#f2a600"]
+
+[theme.sidebar]
+backgroundColor = "#f5f7fa"

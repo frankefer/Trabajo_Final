@@ -17,6 +17,7 @@ generación con restricciones.
 | `experimentos/` | Scripts de medición; las figuras PNG (300 dpi) se guardan en `experimentos/figuras/` |
 | `datos/` | Resultados en CSV (validación, tiempos, pendientes log-log y uniformidad) |
 | `app.py` | Interfaz en Streamlit con 9 secciones |
+| `interfaz/` | Estilo visual y gráficos interactivos (árbol de decisiones, hipercubo, triángulo de Pascal) |
 
 ## Instalación
 
@@ -37,6 +38,10 @@ streamlit run app.py
 Se abre en el navegador (http://localhost:8501). Secciones: inicio y validación, permutaciones,
 combinaciones, subconjuntos y código Gray, con repetición, con restricciones, muestreo uniforme,
 aplicaciones (variantes de examen y contraseñas) y experimentos.
+
+Permutaciones y combinaciones muestran además el desarrollo **paso a paso** del ranking y del
+unranking, el árbol de decisiones, el triángulo de Pascal con los coeficientes sumados y una
+comparación en vivo del unranking con la enumeración (por ejemplo, con n = 20).
 
 ## Experimentos
 
@@ -88,6 +93,7 @@ Incluye los casos de validación mínima del enunciado (rangos desde 0):
 | `restricciones.py` | Sin consecutivos y mínimos por grupo | C(n−k+1, k) |
 | `muestreo.py` | Muestreo uniforme por unranking de un rango al azar | — |
 | `aplicaciones.py` | Variantes de examen y contraseñas | Π C(nₜ, kₜ) · K!, A^L |
+| `pasos.py` | Desarrollo paso a paso del rank y unrank (para la interfaz) | — |
 
 ## Librerías de terceros
 

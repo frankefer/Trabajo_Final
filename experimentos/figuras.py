@@ -172,8 +172,9 @@ def figura_arquitectura():
 
     caja(3.3, 2.2, 3.4, 3.5, "nucleo/  (biblioteca estándar)",
          ["conteo.py", "permutaciones.py", "combinaciones.py", "subconjuntos.py  gray.py",
-          "repeticion.py", "restricciones.py", "muestreo.py", "aplicaciones.py"], "#dbeafe")
-    caja(0.1, 3.0, 2.6, 2.2, "app.py", ["Streamlit", "9 secciones", "Plotly"], "#dcfce7")
+          "repeticion.py", "restricciones.py", "muestreo.py", "aplicaciones.py", "pasos.py"], "#dbeafe")
+    caja(0.1, 3.0, 2.6, 2.2, "app.py · interfaz/", ["Streamlit + Plotly", "9 secciones", "estilo.py", "graficos.py"],
+         "#dcfce7")
     caja(7.3, 3.0, 2.6, 2.2, "experimentos/", ["tiempos.py", "uniformidad.py", "figuras.py", "ejecutar_todo.py"],
          "#fef3c7")
     caja(3.3, 0.1, 3.4, 1.5, "tests/  (pytest + hypothesis)",

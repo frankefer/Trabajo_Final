@@ -67,7 +67,7 @@
   \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
   \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}\else\usebox{\pandoc@box}\fi}
 \makeatother
-\setkeys{Gin}{width=\linewidth,height=0.42\textheight,keepaspectratio}
+\setkeys{Gin}{width=\linewidth,height=0.62\textheight,keepaspectratio}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \addto\captionsspanish{\renewcommand{\figurename}{Captura}}
 \title{Manual de usuario}
@@ -161,14 +161,18 @@ La pantalla tiene dos zonas:
 \item
   \textbf{Menú (izquierda):} lista de las nueve secciones. Haga clic en una para abrirla.
 \item
-  \textbf{Área de trabajo (derecha):} muestra la sección elegida, con sus datos de entrada, resultados y gráficos.
+  \textbf{Área de trabajo (derecha):} muestra la sección elegida, con sus datos de entrada, resultados y gráficos. Varias secciones se organizan en \textbf{pestañas} (por ejemplo «Ranking y unranking», «Paso a paso», «Lista ordenada»): haga clic en el nombre de la pestaña para cambiar de vista.
 \end{itemize}
+
+La sección de inicio resume el sistema en cuatro cifras, describe qué se puede hacer en cada sección y muestra las fórmulas en las que se basa.
 
 \begin{figure}
 \centering
 \includegraphics{01_pantalla_principal.png}
-\caption{Pantalla principal. A la izquierda, el menú; a la derecha, la sección «Inicio y validación» con las fórmulas del sistema.}
+\caption{Pantalla principal: menú, cifras del sistema, descripción de las secciones y fundamento matemático.}
 \end{figure}
+
+Los gráficos son interactivos: al pasar el puntero sobre un punto o una barra se muestra su valor, y con la rueda del ratón o el menú del gráfico se puede ampliar una zona.
 
 \section{5. Uso de cada funcionalidad}
 
@@ -183,13 +187,13 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \item
   Presione \textbf{Ejecutar validación}.
 \item
-  Se muestra una tabla con el valor teórico, el valor del sistema y si coinciden. Al final aparece un mensaje verde si todos los casos coinciden.
+  Aparecen tres tarjetas con los resultados principales, la tabla con el valor teórico, el valor del sistema y si coinciden, y un mensaje final si todos los casos coinciden.
 \end{enumerate}
 
 \begin{figure}
 \centering
 \includegraphics{02_validacion.png}
-\caption{Resultado de la validación: todos los casos coinciden (rango de CAB = 4, rango de \{2, 4, 5\} = 13 y rank(unrank(r)) = r hasta n = 10).}
+\caption{Resultado de la validación: rango de CAB = 4, rango de \{2, 4, 5\} = 13 y rank(unrank(r)) = r hasta n = 10.}
 \end{figure}
 
 \subsection{5.2 Permutaciones}
@@ -197,21 +201,58 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \begin{enumerate}
 \tightlist
 \item
-  En \textbf{Elementos del conjunto} escriba los elementos separados por comas, por ejemplo \texttt{A,\ B,\ C}.
+  En \textbf{Elementos del conjunto} escriba los elementos separados por comas, por ejemplo \texttt{A,\ B,\ C}. Los botones \textbf{Ejemplo ABC} y \textbf{Ejemplo n = 20} cargan conjuntos de ejemplo.
 \item
-  El sistema muestra el total de permutaciones, \(n!\).
+  Arriba se muestran el número de elementos, el total de permutaciones \(n!\) y sus cifras.
 \item
-  \textbf{Ranking:} escriba una permutación (por ejemplo \texttt{C,\ A,\ B} o \texttt{CAB}). Se muestra su rango y el detalle del cálculo con el código de Lehmer.
-\item
-  \textbf{Unranking:} escriba un rango o use los botones + y −. Se muestra la permutación de esa posición.
-\item
-  Abra \textbf{Ver la lista ordenada} para ver todas las permutaciones con su rango (hasta 5000).
+  Pestaña \textbf{Ranking y unranking}. En \textbf{Ranking} escriba una permutación (por ejemplo \texttt{C,\ A,\ B} o \texttt{CAB}): se muestra su rango y su código de Lehmer. En \textbf{Unranking} escriba un rango: se muestra la permutación de esa posición. Debajo, una barra ubica el rango dentro de la lista completa y una tabla muestra las permutaciones vecinas, obtenidas por unranking sin generar la lista. Con conjuntos muy grandes (por ejemplo 20 elementos) el rango se escribe en un cuadro de texto, porque supera el límite de los campos numéricos del navegador.
 \end{enumerate}
 
 \begin{figure}
 \centering
 \includegraphics{03_permutaciones.png}
-\caption{Sección de permutaciones: el rango de CAB es 4 y el objeto de rango 4 es CAB.}
+\caption{Ranking y unranking de permutaciones: el rango de CAB es 4 y el objeto de rango 4 es CAB.}
+\end{figure}
+
+\begin{enumerate}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Pestaña \textbf{Paso a paso}: muestra en una tabla cada posición, los elementos aún no usados, el dígito \(d_i\), el factorial \((n-1-i)!\) y su aporte, y la suma final como fórmula. También muestra las divisiones sucesivas del unranking.
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics{04_permutaciones_paso_a_paso.png}
+\caption{Desarrollo paso a paso: rank(CAB) = 2·2! + 0·1! + 0·0! = 4 y las divisiones que reconstruyen CAB a partir de 4.}
+\end{figure}
+
+\begin{enumerate}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  Pestaña \textbf{Árbol de decisiones} (para \(n \le 4\)): cada nivel del árbol fija una posición y las hojas son las permutaciones en orden. El camino de la permutación elegida aparece resaltado y las hojas anteriores, en naranja: su cantidad es el rango.
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics{05_permutaciones_arbol.png}
+\caption{Árbol de decisiones de las permutaciones de ABC: antes de CAB hay 4 hojas, por eso su rango es 4.}
+\end{figure}
+
+\begin{enumerate}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  Pestaña \textbf{Rendimiento}: presione \textbf{Comparar tiempos} para medir el unranking y compararlo con recorrer la lista hasta ese rango. Con rangos muy grandes, el tiempo de recorrer la lista se estima con la velocidad medida de generación.
+\item
+  Pestaña \textbf{Lista ordenada}: todas las permutaciones con su rango (hasta 5000) y el botón \textbf{Descargar CSV}.
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics{06_permutaciones_rendimiento.png}
+\caption{Con 20 elementos y un rango de \(2 \times 10^{{18}}\), el unranking tarda microsegundos y recorrer la lista tardaría decenas de miles de años.}
 \end{figure}
 
 \subsection{5.3 Combinaciones}
@@ -219,17 +260,30 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \begin{enumerate}
 \tightlist
 \item
-  Escriba los elementos del conjunto (por ejemplo \texttt{1,\ 2,\ 3,\ 4,\ 5,\ 6}).
+  Escriba los elementos del conjunto (por ejemplo \texttt{1,\ 2,\ 3,\ 4,\ 5,\ 6}) y elija \(k\), el tamaño de cada combinación, con el deslizador. Se muestra el total \(\binom{n}{k}\).
 \item
-  Con el deslizador elija \(k\), el tamaño de cada combinación. Se muestra el total \(\binom{n}{k}\).
-\item
-  En \textbf{Ranking} escriba una combinación separada por comas; en \textbf{Unranking}, un rango.
+  Pestaña \textbf{Ranking y unranking}: en \textbf{Ranking} escriba una combinación separada por comas; en \textbf{Unranking}, un rango. También se muestran la ubicación en la lista y las combinaciones vecinas.
 \end{enumerate}
 
 \begin{figure}
 \centering
-\includegraphics{04_combinaciones.png}
+\includegraphics{07_combinaciones.png}
 \caption{Sección de combinaciones: el rango de \{2, 4, 5\} entre las 3-combinaciones de \{1, \ldots, 6\} es 13.}
+\end{figure}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Pestaña \textbf{Paso a paso}: cada fila es un bloque de combinaciones que van antes en la lista; la suma de los bloques es el rango. El triángulo de Pascal resalta los coeficientes binomiales que se suman.
+\item
+  Pestaña \textbf{Lista ordenada}: la lista completa (hasta 5000) y el botón \textbf{Descargar CSV}.
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics{08_combinaciones_paso_a_paso.png}
+\caption{Desarrollo paso a paso: rank(\{2, 4, 5\}) = C(5, 2) + C(3, 1) = 13, con los coeficientes resaltados en el triángulo de Pascal.}
 \end{figure}
 
 \subsection{5.4 Subconjuntos y código Gray}
@@ -239,17 +293,30 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \item
   Elija \(n\) con el deslizador (de 1 a 10).
 \item
-  La tabla muestra cada posición con su número binario, su subconjunto, su código Gray y el subconjunto que le corresponde.
+  Pestaña \textbf{Tabla}: cada posición con su número binario, su subconjunto, su código Gray y el subconjunto que le corresponde.
 \item
-  Los dos gráficos en negro y blanco («código de barras») comparan el orden binario con el orden Gray: en Gray cambia un solo elemento por paso.
-\item
-  Más abajo se dibuja el recorrido del hipercubo \(Q_4\) y hay una calculadora de \(g(i) = i \oplus \lfloor i/2 \rfloor\).
+  Pestaña \textbf{Código de barras}: compara el orden binario con el orden Gray; en Gray cambia un solo elemento por paso.
 \end{enumerate}
 
 \begin{figure}
 \centering
-\includegraphics{05_subconjuntos_gray.png}
-\caption{Sección de subconjuntos y código Gray, con la tabla, el «código de barras» y el hipercubo.}
+\includegraphics{09_subconjuntos_gray.png}
+\caption{«Código de barras» de los subconjuntos de \{1, \ldots, 4\}: 26 cambios en orden binario y 15 en orden Gray.}
+\end{figure}
+
+\begin{enumerate}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Pestaña \textbf{Hipercubo}: mueva el deslizador \textbf{Paso del recorrido} para ver cómo el código Gray recorre los vértices del hipercubo \(Q_n\) (hasta \(n = 4\)) pasando siempre por una arista.
+\item
+  Pestaña \textbf{Calculadora}: calcula \(g(i) = i \oplus \lfloor i/2 \rfloor\) y su rango de vuelta.
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics{10_hipercubo_gray.png}
+\caption{Recorrido completo del hipercubo Q4 por el código Gray.}
 \end{figure}
 
 \subsection{5.5 Con repetición}
@@ -266,7 +333,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 
 \begin{figure}
 \centering
-\includegraphics{06_con_repeticion.png}
+\includegraphics{11_con_repeticion.png}
 \caption{Sección de permutaciones y combinaciones con repetición.}
 \end{figure}
 
@@ -275,14 +342,14 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Sin consecutivos:} elija \(n\) y \(k\). Se muestra el total \(\binom{n-k+1}{k}\), la comprobación por fuerza bruta y la lista.
+  \textbf{Sin consecutivos:} elija \(n\) y \(k\). Se muestra el total \(\binom{n-k+1}{k}\), la comprobación por fuerza bruta y la lista, con la combinación asociada a cada subconjunto.
 \item
   \textbf{Mínimo por grupo:} edite la tabla de grupos (nombre, cantidad de elementos y mínimo) haciendo doble clic en una celda. Puede agregar filas al final. Elija \(k\), el total a elegir, y escriba un rango para ver una selección.
 \end{enumerate}
 
 \begin{figure}
 \centering
-\includegraphics{07_con_restricciones.png}
+\includegraphics{12_con_restricciones.png}
 \caption{Sección de generación con restricciones.}
 \end{figure}
 
@@ -295,12 +362,12 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \item
   Presione \textbf{Muestrear}.
 \item
-  El gráfico muestra cuántas veces salió cada objeto y la línea naranja el valor esperado. Debajo aparece el resultado de la prueba \(\chi^2\): si \(p > 0{,}05\), el muestreo es uniforme.
+  Tres tarjetas muestran el estadístico \(\chi^2\), el valor \(p\) y la decisión: si \(p > 0{,}05\), no se rechaza la uniformidad. El gráfico muestra cuántas veces salió cada objeto y la línea punteada, el valor esperado.
 \end{enumerate}
 
 \begin{figure}
 \centering
-\includegraphics{08_muestreo.png}
+\includegraphics{13_muestreo.png}
 \caption{Muestreo de 100 000 permutaciones de 5 elementos: p = 0,395, no se rechaza la uniformidad.}
 \end{figure}
 
@@ -310,15 +377,15 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 
 \begin{figure}
 \centering
-\includegraphics{09_variantes_examen.png}
+\includegraphics{14_variantes_examen.png}
 \caption{Generación de variantes de examen.}
 \end{figure}
 
-\textbf{Contraseñas.} Elija los tipos de símbolos, la longitud y la velocidad del atacante. Se muestra el tamaño del espacio \(A^L\), el tiempo promedio de un ataque de fuerza bruta y un gráfico según la longitud.
+\textbf{Contraseñas.} Elija los tipos de símbolos, la longitud y la velocidad del atacante. Se muestra el tamaño del espacio \(A^L\), el tiempo promedio de un ataque de fuerza bruta, la contraseña de un rango dado y un gráfico del tiempo según la longitud, con la longitud elegida resaltada.
 
 \begin{figure}
 \centering
-\includegraphics{10_contrasenas.png}
+\includegraphics{15_contrasenas.png}
 \caption{Cálculo del espacio de contraseñas.}
 \end{figure}
 
@@ -331,14 +398,14 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \item
   Presione \textbf{Ejecutar experimento} (tarda de 10 a 60 segundos).
 \item
-  El primer gráfico compara el tiempo del unranking con el de recorrer la lista (escala logarítmica). El segundo compara las operaciones contadas con el valor teórico.
+  El primer gráfico compara el tiempo del unranking con el de recorrer la lista (escala logarítmica); al pasar el puntero se ven los cuatro valores de cada \(n\). El segundo compara las operaciones contadas con el valor teórico.
 \item
-  Presione \textbf{Descargar datos (CSV)} para guardar las mediciones. Debajo se muestran las figuras ya generadas.
+  Abra \textbf{Ver la tabla resumen} para ver los números y presione \textbf{Descargar datos (CSV)} para guardar las mediciones. Debajo se muestran las figuras ya generadas.
 \end{enumerate}
 
 \begin{figure}
 \centering
-\includegraphics{11_experimentos.png}
+\includegraphics{16_experimentos.png}
 \caption{Sección de experimentos después de ejecutarlos.}
 \end{figure}
 
@@ -357,6 +424,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \endlastfoot
 Ingresar un conjunto & Escriba los elementos separados por comas o espacios. Si todos son números, se tratan como números \\
 Editar tablas (grupos, banco de preguntas) & Doble clic en la celda; para agregar una fila, use la fila vacía al final \\
+Descargar listas ordenadas & Botón \textbf{Descargar CSV} en la pestaña «Lista ordenada» de Permutaciones y Combinaciones \\
 Descargar variantes de examen & Botón \textbf{Descargar CSV} en Aplicaciones \\
 Descargar mediciones & Botón \textbf{Descargar datos (CSV)} en Experimentos \\
 Regenerar todas las tablas y figuras & En la terminal: \texttt{python\ -m\ experimentos.ejecutar\_todo}. Los CSV quedan en \nolinkurl{datos/} y las figuras en \nolinkurl{experimentos/figuras/} \\
@@ -366,7 +434,7 @@ Regenerar todas las tablas y figuras & En la terminal: \texttt{python\ -m\ exper
 
 \begin{figure}
 \centering
-\includegraphics{12_mensaje_error.png}
+\includegraphics{17_mensaje_error.png}
 \caption{Ejemplo de mensaje de error: la permutación usa un elemento que no está en el conjunto.}
 \end{figure}
 
@@ -384,6 +452,7 @@ Regenerar todas las tablas y figuras & En la terminal: \texttt{python\ -m\ exper
 «la permutación debe usar exactamente los elementos del conjunto» & Revise que la permutación tenga los mismos elementos que el conjunto, sin faltar ni sobrar \\
 «la combinación debe tener k elementos» & Escriba tantos elementos como indica el deslizador \(k\) \\
 «el elemento \ldots{} no está en el conjunto» & Corrija el elemento o agréguelo al conjunto \\
+«el rango debe estar entre 0 y \ldots» & Escriba un rango dentro del intervalo indicado en el título del campo \\
 «hay elementos repetidos en el conjunto» & Quite los elementos repetidos \\
 «en «tema» no se pueden elegir \ldots{} preguntas» & En el banco de preguntas, la cantidad a elegir no puede superar las preguntas del tema \\
 \texttt{pip} o \texttt{python} «no se reconoce como un comando» & Reinstale Python marcando «Add Python to PATH», o use \texttt{py\ -m\ pip} y \texttt{py\ -m\ streamlit\ run\ app.py} \\
