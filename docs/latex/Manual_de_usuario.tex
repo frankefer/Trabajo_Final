@@ -67,7 +67,7 @@
   \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
   \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}\else\usebox{\pandoc@box}\fi}
 \makeatother
-\setkeys{Gin}{width=\linewidth,height=0.40\textheight,keepaspectratio}
+\setkeys{Gin}{width=\linewidth,height=0.46\textheight,keepaspectratio}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \addto\captionsspanish{\renewcommand{\figurename}{Captura}}
 \usepackage[table]{xcolor}
@@ -87,6 +87,7 @@
 \usepackage{fancyhdr}
 \usepackage{placeins}
 \usepackage{needspace}
+\usepackage{adjustbox}
 \colorlet{rctexto}{black}
 % Encabezados de sección: banda azul con borde naranja
 \titleformat{\section}[block]{\sffamily\Large\bfseries}{}{0pt}
@@ -126,11 +127,48 @@
 \fancyhead[C]{}
 \renewcommand{\headrule}{\vspace*{-2pt}{\color{rcnaranja}\rule{\headwidth}{1.5pt}}}
 \setlength{\headheight}{14pt}
+
+% ---------- Capturas: grandes, en su lugar, ajustadas al espacio disponible ----------
+\newsavebox\capbox
+\newlength\caprest
+\newlength\capalto
+\newcommand{\capimg}[3]{% modo, archivo, alto máximo
+  \ifnum\pdfstrcmp{#1}{recorte}=0
+    \adjincludegraphics[trim={{.245\width} 0 {.05\width} 0},clip,width=\linewidth,height=#3,keepaspectratio]{#2}%
+  \else
+    \includegraphics[width=\linewidth,height=#3,keepaspectratio]{#2}%
+  \fi}
+\newif\ifcapdiferida
+\newcommand{\capflotante}[3]{%
+  \begin{figure}[tp]\centering\capimg{#1}{#2}{0.43\textheight}\par\vspace{2pt}\caption{#3}\end{figure}}
+\newcommand{\captura}[3]{%
+  \par
+  \sbox\capbox{\capimg{#1}{#2}{10\textheight}}%
+  \ifdim\ht\capbox>1.35\linewidth
+    \capdiferidatrue
+    \begin{figure}[p]\centering\capimg{#1}{#2}{0.86\textheight}\par\vspace{2pt}\caption{#3}\end{figure}%
+  \else\ifcapdiferida
+    \capflotante{#1}{#2}{#3}%
+  \else
+  \sbox\capbox{\capimg{#1}{#2}{0.60\textheight}}%
+  \setlength\capalto{\ht\capbox}%
+  \ifdim\pagegoal=\maxdimen \setlength\caprest{\textheight}\else
+    \setlength\caprest{\dimexpr\pagegoal-\pagetotal\relax}\fi
+  \addtolength\caprest{-4.2\baselineskip}%
+  \ifdim\caprest<0.70\capalto
+    \capdiferidatrue\capflotante{#1}{#2}{#3}%
+  \else
+    \ifdim\caprest<\capalto \sbox\capbox{\capimg{#1}{#2}{\caprest}}\fi
+    \addvspace{6pt}\begin{center}\usebox\capbox\par\vspace{2pt}%
+    \captionof{figure}{#3}\end{center}\par\addvspace{4pt}%
+  \fi
+  \fi\fi}
+
 % Menos huecos: los flotantes pueden ocupar más de la página
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.8}
 \renewcommand{\textfraction}{0.07}
-\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\floatpagefraction}{0.8}
 \makeatletter\setlength{\@fptop}{0pt plus 1fil}\setlength{\@fpsep}{14pt plus 2fil}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
 \setcounter{topnumber}{3}
 \setcounter{totalnumber}{4}
@@ -184,7 +222,8 @@
   \node[anchor=east,text=rcverde,font=\sffamily\bfseries] at ([xshift=-2.2cm,yshift=1.0cm]current page.south east) {Funciona sin conexión a internet};
 \end{tikzpicture}
 \end{titlepage}
-\FloatBarrier
+\FloatBarrier\capdiferidafalse
+\needspace{8\baselineskip}
 \section{1. Introducción y propósito del sistema}
 
 RankComb permite trabajar con \textbf{objetos combinatorios}: permutaciones, combinaciones, subconjuntos, códigos Gray y sus variantes con repetición o con restricciones. Todos ellos se pueden ordenar en una lista, y cada objeto ocupa una posición llamada \textbf{rango}, contada desde 0.
@@ -209,7 +248,8 @@ Con el sistema usted puede:
 
 No hace falta saber programar: todo se maneja con cuadros de texto, deslizadores y botones. Este manual está pensado para estudiantes y docentes sin experiencia técnica.
 
-\FloatBarrier
+\FloatBarrier\capdiferidafalse
+\needspace{8\baselineskip}
 \section{2. Requisitos e instalación}
 
 \rowcolors{2}{rcclaro}{white}
@@ -266,7 +306,8 @@ py -m pip install -r requirements.txt
 \textbf{Precaución:} si la terminal que se abre es PowerShell (el texto «PS» aparece al inicio de la línea), escriba \texttt{cmd}, presione Enter y continúe.
 \end{cajaaviso}
 
-\FloatBarrier
+\FloatBarrier\capdiferidafalse
+\needspace{8\baselineskip}
 \section{3. Ejecución de la aplicación}
 
 \begin{enumerate}
@@ -286,7 +327,8 @@ streamlit run app.py
   No cierre la terminal mientras use el sistema. Para cerrarlo, vuelva a la terminal y presione \texttt{Ctrl\ +\ C}.
 \end{enumerate}
 
-\FloatBarrier
+\FloatBarrier\capdiferidafalse
+\needspace{8\baselineskip}
 \section{4. Pantalla principal}
 
 La pantalla tiene dos zonas:
@@ -301,18 +343,15 @@ La pantalla tiene dos zonas:
 
 La sección de inicio muestra cuatro tarjetas (7 familias de objetos combinatorios, \(2{,}4 \times 10^{18}\) permutaciones con \(n = 20\) resueltas en microsegundos, 3/3 casos de validación reproducidos y 0 librerías externas en el núcleo matemático), describe qué se puede hacer en cada sección y muestra las fórmulas en las que se basa.
 
-\begin{figure}
-\centering
-\includegraphics{01_pantalla_principal.png}
-\caption{Pantalla principal: menú, tarjetas del sistema, descripción de las secciones y fundamento matemático.}
-\end{figure}
+\captura{completa}{01_pantalla_principal.png}{Pantalla principal: menú, tarjetas del sistema, descripción de las secciones y fundamento matemático.}
 
 Los gráficos son interactivos: al pasar el puntero sobre un punto o una barra se muestra su valor, y con la rueda del ratón o el menú del gráfico se puede ampliar una zona.
 
-\FloatBarrier
+\FloatBarrier\capdiferidafalse
+\needspace{8\baselineskip}
 \section{5. Uso de cada funcionalidad}
 
-\needspace{10\baselineskip}
+\needspace{6\baselineskip}
 \subsection{5.1 Inicio y validación}
 
 Comprueba que el sistema calcula correctamente los casos de referencia del curso.
@@ -327,13 +366,9 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
   Aparecen tres tarjetas con los resultados principales, una tabla con el valor teórico, el valor del sistema y si coinciden, y un mensaje final en verde si todos los casos coinciden.
 \end{enumerate}
 
-\begin{figure}
-\centering
-\includegraphics{02_validacion.png}
-\caption{Resultado de la validación: rango de CAB = 4, rango de \{2, 4, 5\} = 13 y rank(unrank(r)) = r hasta n = 8.}
-\end{figure}
+\captura{recorte}{02_validacion.png}{Resultado de la validación: rango de CAB = 4, rango de \{2, 4, 5\} = 13 y rank(unrank(r)) = r hasta n = 8.}
 
-\needspace{10\baselineskip}
+\needspace{6\baselineskip}
 \subsection{5.2 Permutaciones}
 
 \begin{enumerate}
@@ -354,11 +389,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
   \end{itemize}
 \end{enumerate}
 
-\begin{figure}
-\centering
-\includegraphics{03_permutaciones.png}
-\caption{Ranking y unranking de permutaciones: el rango de CAB es 4 y el objeto de rango 4 es CAB.}
-\end{figure}
+\captura{recorte}{03_permutaciones.png}{Ranking y unranking de permutaciones: el rango de CAB es 4 y el objeto de rango 4 es CAB.}
 
 \begin{enumerate}
 \setcounter{enumi}{3}
@@ -367,11 +398,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
   Pestaña \textbf{Paso a paso}: muestra en una tabla cada posición, los elementos aún no usados, el dígito \(d_i\), el factorial \((n-1-i)!\) y su aporte, y la suma final como fórmula. También muestra las divisiones sucesivas del unranking.
 \end{enumerate}
 
-\begin{figure}
-\centering
-\includegraphics{04_permutaciones_paso_a_paso.png}
-\caption{Desarrollo paso a paso: rank(CAB) = 2·2! + 0·1! + 0·0! = 4 y las divisiones que reconstruyen CAB a partir de 4.}
-\end{figure}
+\captura{recorte}{04_permutaciones_paso_a_paso.png}{Desarrollo paso a paso: rank(CAB) = 2·2! + 0·1! + 0·0! = 4 y las divisiones que reconstruyen CAB a partir de 4.}
 
 \begin{enumerate}
 \setcounter{enumi}{4}
@@ -380,11 +407,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
   Pestaña \textbf{Árbol de decisiones} (solo para \(n \le 4\)): cada nivel del árbol fija una posición y las hojas son las permutaciones en orden. El camino de la permutación elegida aparece resaltado y las hojas anteriores, en naranja: su cantidad es el rango.
 \end{enumerate}
 
-\begin{figure}
-\centering
-\includegraphics{05_permutaciones_arbol.png}
-\caption{Árbol de decisiones de las permutaciones de ABC: antes de CAB hay 4 hojas, por eso su rango es 4.}
-\end{figure}
+\captura{recorte}{05_permutaciones_arbol.png}{Árbol de decisiones de las permutaciones de ABC: antes de CAB hay 4 hojas, por eso su rango es 4.}
 
 \begin{enumerate}
 \setcounter{enumi}{5}
@@ -395,13 +418,9 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
   Pestaña \textbf{Lista ordenada}: todas las permutaciones con su rango (hasta 5000) y el botón \textbf{Descargar CSV}.
 \end{enumerate}
 
-\begin{figure}
-\centering
-\includegraphics{06_permutaciones_rendimiento.png}
-\caption{Con 20 elementos (\(20! \approx 2{,}43 \times 10^{18}\) permutaciones), el unranking tarda microsegundos y recorrer la lista tardaría unos 40\,000 años.}
-\end{figure}
+\captura{recorte}{06_permutaciones_rendimiento.png}{Con 20 elementos (\(20! \approx 2{,}43 \times 10^{18}\) permutaciones), el unranking tarda microsegundos y recorrer la lista tardaría unos 40\,000 años.}
 
-\needspace{10\baselineskip}
+\needspace{6\baselineskip}
 \subsection{5.3 Combinaciones}
 
 \begin{enumerate}
@@ -416,11 +435,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \textbf{Precaución:} en este campo los espacios no separan elementos. Si escribe \texttt{2\ 4\ 5}, el sistema lo lee como un solo elemento.
 \end{cajaaviso}
 
-\begin{figure}
-\centering
-\includegraphics{07_combinaciones.png}
-\caption{Sección de combinaciones: el rango de \{2, 4, 5\} entre las 3-combinaciones de \{1, \ldots, 6\} es 13.}
-\end{figure}
+\captura{recorte}{07_combinaciones.png}{Sección de combinaciones: el rango de \{2, 4, 5\} entre las 3-combinaciones de \{1, \ldots, 6\} es 13.}
 
 \begin{enumerate}
 \setcounter{enumi}{2}
@@ -431,13 +446,9 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
   Pestaña \textbf{Lista ordenada}: la lista completa (hasta 5000) y el botón \textbf{Descargar CSV}.
 \end{enumerate}
 
-\begin{figure}
-\centering
-\includegraphics{08_combinaciones_paso_a_paso.png}
-\caption{Desarrollo paso a paso: rank(\{2, 4, 5\}) = C(5, 2) + C(3, 1) = 13, con los coeficientes resaltados en el triángulo de Pascal.}
-\end{figure}
+\captura{recorte}{08_combinaciones_paso_a_paso.png}{Desarrollo paso a paso: rank(\{2, 4, 5\}) = C(5, 2) + C(3, 1) = 13, con los coeficientes resaltados en el triángulo de Pascal.}
 
-\needspace{10\baselineskip}
+\needspace{6\baselineskip}
 \subsection{5.4 Subconjuntos y código Gray}
 
 \begin{enumerate}
@@ -450,11 +461,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
   Pestaña \textbf{Código de barras}: compara el orden binario con el orden Gray. Cada columna es un subconjunto y cada fila un elemento (negro = el elemento está). En orden Gray cambia un solo elemento por paso.
 \end{enumerate}
 
-\begin{figure}
-\centering
-\includegraphics{09_subconjuntos_gray.png}
-\caption{«Código de barras» de los subconjuntos de \{1, \ldots, 4\}: 26 cambios en orden binario y 15 en orden Gray.}
-\end{figure}
+\captura{recorte}{09_subconjuntos_gray.png}{«Código de barras» de los subconjuntos de \{1, \ldots, 4\}: 26 cambios en orden binario y 15 en orden Gray.}
 
 \begin{enumerate}
 \setcounter{enumi}{3}
@@ -465,13 +472,9 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
   Pestaña \textbf{Calculadora}: escriba una posición \(i\); se muestra su código Gray \(g(i) = i \oplus \lfloor i/2 \rfloor\) y la comprobación inversa, que recupera \(i\) a partir del código.
 \end{enumerate}
 
-\begin{figure}
-\centering
-\includegraphics{10_hipercubo_gray.png}
-\caption{Recorrido completo del hipercubo \(Q_4\) por el código Gray.}
-\end{figure}
+\captura{recorte}{10_hipercubo_gray.png}{Recorrido completo del hipercubo \(Q_4\) por el código Gray.}
 
-\needspace{10\baselineskip}
+\needspace{6\baselineskip}
 \subsection{5.5 Con repetición}
 
 \begin{enumerate}
@@ -484,13 +487,9 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
   En cada lado escriba un rango para ver el objeto y la comprobación «rank de vuelta».
 \end{enumerate}
 
-\begin{figure}
-\centering
-\includegraphics{11_con_repeticion.png}
-\caption{Sección de permutaciones y combinaciones con repetición.}
-\end{figure}
+\captura{recorte}{11_con_repeticion.png}{Sección de permutaciones y combinaciones con repetición.}
 
-\needspace{10\baselineskip}
+\needspace{6\baselineskip}
 \subsection{5.6 Con restricciones}
 
 \begin{enumerate}
@@ -501,13 +500,9 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
   \textbf{Mínimo por grupo:} edite la tabla de grupos (nombre, cantidad de elementos y mínimo) haciendo doble clic en una celda. Para agregar un grupo, use la fila vacía del final. Elija \(k\), el total a elegir, y escriba un rango para ver una selección.
 \end{enumerate}
 
-\begin{figure}
-\centering
-\includegraphics{12_con_restricciones.png}
-\caption{Sección de generación con restricciones.}
-\end{figure}
+\captura{recorte}{12_con_restricciones.png}{Sección de generación con restricciones.}
 
-\needspace{10\baselineskip}
+\needspace{6\baselineskip}
 \subsection{5.7 Muestreo uniforme}
 
 \begin{enumerate}
@@ -524,32 +519,20 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \textbf{Nota:} si \(p \le 0{,}05\) se rechaza la uniformidad. Por puro azar esto ocurre en cerca del 5\,\% de las semillas; pruebe con otra semilla antes de sacar conclusiones.
 \end{cajanota}
 
-\begin{figure}
-\centering
-\includegraphics{13_muestreo.png}
-\caption{Muestreo de 100 000 permutaciones de 5 elementos: p = 0,395, no se rechaza la uniformidad.}
-\end{figure}
+\captura{recorte}{13_muestreo.png}{Muestreo de 100 000 permutaciones de 5 elementos: p = 0,395, no se rechaza la uniformidad.}
 
-\needspace{10\baselineskip}
+\needspace{6\baselineskip}
 \subsection{5.8 Aplicaciones}
 
 \textbf{Variantes de examen.} Edite la tabla: un tema por fila, sus preguntas separadas por punto y coma, y cuántas elegir. Marque la casilla si también quiere cambiar el orden de las preguntas. Elija cuántas variantes generar (hasta 10 por vez) y la semilla. Presione \textbf{Descargar CSV} para guardarlas.
 
-\begin{figure}
-\centering
-\includegraphics{14_variantes_examen.png}
-\caption{Generación de variantes de examen.}
-\end{figure}
+\captura{recorte}{14_variantes_examen.png}{Generación de variantes de examen.}
 
 \textbf{Contraseñas.} Elija los tipos de símbolos, la longitud (de 1 a 20) y la velocidad del atacante. Se muestran el tamaño del espacio \(A^L\), el tiempo promedio de un ataque de fuerza bruta, la contraseña de un rango dado y un gráfico del tiempo según la longitud, con la longitud elegida resaltada. El espacio aparece en notación científica: \texttt{2.821e+12} significa \(2{,}821 \times 10^{12}\).
 
-\begin{figure}
-\centering
-\includegraphics{15_contrasenas.png}
-\caption{Cálculo del espacio de contraseñas.}
-\end{figure}
+\captura{recorte}{15_contrasenas.png}{Cálculo del espacio de contraseñas.}
 
-\needspace{10\baselineskip}
+\needspace{6\baselineskip}
 \subsection{5.9 Experimentos}
 
 \begin{enumerate}
@@ -564,13 +547,9 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
   Abra \textbf{Ver la tabla resumen} para ver los números y presione \textbf{Descargar datos (CSV)} para guardar las mediciones. Debajo se muestran las figuras ya generadas.
 \end{enumerate}
 
-\begin{figure}
-\centering
-\includegraphics{16_experimentos.png}
-\caption{Sección de experimentos después de ejecutarlos.}
-\end{figure}
+\captura{recorte}{16_experimentos.png}{Sección de experimentos después de ejecutarlos.}
 
-\FloatBarrier
+\needspace{16\baselineskip}
 \section{6. Carga de datos y exportación de resultados}
 
 \rowcolors{2}{rcclaro}{white}
@@ -597,18 +576,15 @@ Descargar mediciones & Botón \textbf{Descargar datos (CSV)} en Experimentos \\
 \textbf{Regenerar todas las tablas y figuras (opcional).} En la terminal, dentro de la carpeta del sistema, escriba \texttt{python\ -m\ experimentos.ejecutar\_todo} (tarda varios minutos) o \texttt{python\ -m\ experimentos.ejecutar\_todo\ -\/-rapido} (versión corta). Los CSV quedan en \nolinkurl{datos/} y las figuras en \nolinkurl{experimentos/figuras/}.
 \end{cajanota}
 
-\FloatBarrier
+\FloatBarrier\capdiferidafalse
+\needspace{8\baselineskip}
 \section{7. Mensajes de error frecuentes y su solución}
 
 \begin{cajaaviso}
 Los errores de datos aparecen en un recuadro rojo que empieza con «Dato no válido:». El programa no se cierra: basta con corregir el dato.
 \end{cajaaviso}
 
-\begin{figure}
-\centering
-\includegraphics{17_mensaje_error.png}
-\caption{Ejemplo de mensaje de error: al escribir ABD con el conjunto A, B, C aparece «Dato no válido: la permutación debe usar exactamente los elementos del conjunto».}
-\end{figure}
+\captura{recorte}{17_mensaje_error.png}{Ejemplo de mensaje de error: al escribir ABD con el conjunto A, B, C aparece «Dato no válido: la permutación debe usar exactamente los elementos del conjunto».}
 
 \rowcolors{2}{rcclaro}{white}
 \begin{longtable}[]{@{}
@@ -640,7 +616,7 @@ El navegador no se abre & Abra manualmente \nolinkurl{http://localhost:8501} \\
 «Port 8501 is already in use» & Cierre la otra ventana del sistema, o use \texttt{streamlit\ run\ app.py\ -\/-server.port\ 8502} y abra \nolinkurl{http://localhost:8502} \\
 \end{longtable}
 
-\FloatBarrier
+\needspace{8\baselineskip}
 \section{8. Preguntas frecuentes}
 
 \textcolor{rcazul}{\textbf{\sffamily ¿Por qué los rangos empiezan en 0?}} Así la correspondencia es con \(\{0, 1, \dots, N-1\}\), que es la convención del curso y del enunciado.
@@ -654,20 +630,5 @@ El navegador no se abre & Abra manualmente \nolinkurl{http://localhost:8501} \\
 \textcolor{rcazul}{\textbf{\sffamily ¿Dónde están los datos de los experimentos?}} En la carpeta \nolinkurl{datos/}, en formato CSV, que se abre con Excel. Si todo aparece en una sola columna, use \emph{Datos > Desde texto/CSV} y elija la coma como separador.
 
 
-\vspace{6pt}
-\begin{tcolorbox}[enhanced,colback=rcazul,colframe=rcazul,coltext=white,arc=3pt,boxrule=0pt,
-  borderline north={4pt}{0pt}{rcnaranja},left=12pt,right=12pt,top=8pt,bottom=8pt,
-  title={\sffamily\bfseries\large Guía rápida},coltitle=white,colbacktitle=rcazulos,attach boxed title to top left={yshift=-2pt,xshift=10pt},boxed title style={arc=2pt,boxrule=0pt}]
-\sffamily\small\rowcolors{1}{rcazul}{rcazul}
-\begin{tabular}{@{}>{\color{rcverde}\bfseries}p{0.30\linewidth}>{\color{white}}p{0.62\linewidth}@{}}
-Abrir en Windows & Doble clic en \texttt{INICIAR.bat} \\
-Instalar (una vez) & \texttt{python -m pip install -r requirements.txt} \\
-Ejecutar & \texttt{streamlit run app.py} \\
-Si no se reconoce & Use \texttt{py -m pip} o \texttt{py -m streamlit} \\
-Dirección & \texttt{http://localhost:8501} \\
-Cerrar & \texttt{Ctrl + C} en la terminal \\
-Rangos & Empiezan en 0 \\
-\end{tabular}
-\end{tcolorbox}
 
 \end{document}
