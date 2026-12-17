@@ -71,29 +71,63 @@
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \addto\captionsspanish{\renewcommand{\figurename}{Captura}}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shadows}
 \definecolor{rcazul}{HTML}{1E3A8A}
-\definecolor{rcgris}{HTML}{5B6478}
+\definecolor{rcazulos}{HTML}{0F1F4D}
+\definecolor{rcnaranja}{HTML}{F97316}
+\definecolor{rcverde}{HTML}{14B8A6}
+\definecolor{rcclaro}{HTML}{EEF2FF}
+\definecolor{rcgris}{HTML}{475569}
 \begin{document}
 \begin{titlepage}
 \thispagestyle{empty}
-\noindent{\color{rcazul}\rule{\linewidth}{6pt}}\par
-\vspace*{0.22\textheight}
-\begin{flushleft}
-{\sffamily\bfseries\small\color{rcgris}\MakeUppercase{Estructuras Discretas I \textperiodcentered{} Proyecto 6}}\par
-\vspace{10pt}
-{\sffamily\bfseries\fontsize{48}{54}\selectfont\color{rcazul}RankComb}\par
-\vspace{6pt}
-{\sffamily\Huge Manual de usuario}\par
-\vspace{14pt}
-{\color{rcazul}\rule{0.35\linewidth}{1.5pt}}\par
-\vspace{14pt}
-{\large Sistema de ranking, unranking y generación ordenada\\ de objetos combinatorios}\par
-\end{flushleft}
-\vfill
-\begin{flushleft}
-{\sffamily\color{rcgris}Versión 1.1 \textperiodcentered{} Diciembre de 2026}\par
-\end{flushleft}
-\noindent{\color{rcazul}\rule{\linewidth}{2pt}}
+\begin{tikzpicture}[remember picture,overlay]
+  % fondo claro de toda la página
+  \fill[rcclaro] (current page.south west) rectangle (current page.north east);
+  % banda superior azul
+  \fill[rcazul] (current page.north west) rectangle ([yshift=-0.47\paperheight]current page.north east);
+  \fill[rcazulos] ([yshift=-0.47\paperheight]current page.north west) rectangle ([yshift=-0.49\paperheight]current page.north east);
+  % franja naranja y verde bajo la banda
+  \fill[rcnaranja] ([yshift=-0.49\paperheight]current page.north west) rectangle ([yshift=-0.497\paperheight,xshift=0.62\paperwidth]current page.north west);
+  \fill[rcverde] ([yshift=-0.49\paperheight,xshift=0.62\paperwidth]current page.north west) rectangle ([yshift=-0.497\paperheight]current page.north east);
+  % motivo: código Gray de 4 bits (cada columna difiere en un solo cuadro)
+  \foreach \i/\g in {0/0,1/1,2/3,3/2,4/6,5/7,6/5,7/4,8/12,9/13,10/15,11/14,12/10,13/11,14/9,15/8}{
+    \foreach \b in {0,1,2,3}{
+      \pgfmathtruncatemacro{\bit}{mod(floor(\g/2^\b),2)}
+      \ifnum\bit=1
+        \fill[rcnaranja] ([xshift=11.2cm+\i*0.52cm,yshift=-2.2cm-\b*0.52cm]current page.north west) rectangle ++(0.44,-0.44);
+      \else
+        \fill[rcazulos] ([xshift=11.2cm+\i*0.52cm,yshift=-2.2cm-\b*0.52cm]current page.north west) rectangle ++(0.44,-0.44);
+      \fi
+    }
+  }
+  % textos de la banda
+  \node[anchor=north west,text=rcnaranja,font=\sffamily\bfseries\small] at ([xshift=2.2cm,yshift=-2.2cm]current page.north west)
+    {ESTRUCTURAS DISCRETAS I \textperiodcentered{} PROYECTO 6};
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{58}{64}\selectfont] at ([xshift=2.05cm,yshift=-4.6cm]current page.north west) {RankComb};
+  \node[anchor=north west,text=rcverde,font=\sffamily\fontsize{28}{32}\selectfont] at ([xshift=2.2cm,yshift=-7.3cm]current page.north west) {Manual de usuario};
+  \fill[rcnaranja] ([xshift=2.2cm,yshift=-9.0cm]current page.north west) rectangle ++(3.2,-0.14);
+  \node[anchor=north west,text=white,font=\sffamily\large,text width=12.5cm,align=left] at ([xshift=2.2cm,yshift=-9.6cm]current page.north west)
+    {\hyphenpenalty=10000 Sistema de ranking, unranking y generación ordenada de objetos combinatorios: permutaciones, combinaciones, subconjuntos, código Gray, con repetición y con restricciones.\par};
+  % captura de la pantalla principal, montada sobre la banda
+  \node[anchor=north,inner sep=0pt,drop shadow={opacity=0.35}] (cap) at ([yshift=-0.405\paperheight]current page.north)
+    {\fcolorbox{white}{white}{\includegraphics[width=0.80\paperwidth,height=0.365\paperheight,keepaspectratio]{01_pantalla_principal.png}}};
+  % tres tarjetas de color
+  \foreach \x/\col/\tit/\txt in {
+      0/rcnaranja/Ranking/La posición de un objeto en la lista,
+      1/rcverde/Unranking/El objeto que ocupa una posición,
+      2/rcazul/Generación/La lista completa en orden}{
+    \fill[\col] ([xshift=2.2cm+\x*5.75cm,yshift=5.6cm]current page.south west) rectangle ++(5.3,-2.6);
+    \node[anchor=north west,text=white,font=\sffamily\bfseries\Large] at ([xshift=2.5cm+\x*5.75cm,yshift=5.3cm]current page.south west) {\tit};
+    \node[anchor=north west,text=white,font=\sffamily\small,text width=4.7cm,align=left] at ([xshift=2.5cm+\x*5.75cm,yshift=4.4cm]current page.south west) {\hyphenpenalty=10000 \txt\par};
+  }
+  % pie
+  \fill[rcazul] (current page.south west) rectangle ([yshift=2.0cm]current page.south east);
+  \fill[rcnaranja] ([yshift=2.0cm]current page.south west) rectangle ([yshift=2.15cm]current page.south east);
+  \node[anchor=west,text=white,font=\sffamily] at ([xshift=2.2cm,yshift=1.0cm]current page.south west) {Versión 1.1 \textperiodcentered{} Diciembre de 2026};
+  \node[anchor=east,text=rcverde,font=\sffamily\bfseries] at ([xshift=-2.2cm,yshift=1.0cm]current page.south east) {Funciona sin conexión a internet};
+\end{tikzpicture}
 \end{titlepage}
 \section{1. Introducción y propósito del sistema}
 
