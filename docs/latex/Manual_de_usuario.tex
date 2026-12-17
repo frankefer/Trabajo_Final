@@ -48,7 +48,7 @@
 \newunicodechar{☐}{\ensuremath{\square}}
 \newunicodechar{✓}{\ensuremath{\checkmark}}
 \usepackage{booktabs,array,caption,enumitem,float}
-\floatplacement{figure}{H}
+\floatplacement{figure}{htbp}
 \captionsetup{font=small,labelfont=bf,labelsep=period}
 \setlist{itemsep=1pt,topsep=3pt}
 \graphicspath{{../../experimentos/figuras/}{../capturas/}}
@@ -67,10 +67,10 @@
   \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
   \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}\else\usebox{\pandoc@box}\fi}
 \makeatother
-\setkeys{Gin}{width=\linewidth,height=0.62\textheight,keepaspectratio}
+\setkeys{Gin}{width=\linewidth,height=0.40\textheight,keepaspectratio}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \addto\captionsspanish{\renewcommand{\figurename}{Captura}}
-\usepackage{xcolor}
+\usepackage[table]{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{shadows}
 \definecolor{rcazul}{HTML}{1E3A8A}
@@ -79,6 +79,61 @@
 \definecolor{rcverde}{HTML}{14B8A6}
 \definecolor{rcclaro}{HTML}{EEF2FF}
 \definecolor{rcgris}{HTML}{475569}
+
+% ---------- Estilo visual (mismos colores que la portada) ----------
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{placeins}
+\usepackage{needspace}
+\colorlet{rctexto}{black}
+% Encabezados de sección: banda azul con borde naranja
+\titleformat{\section}[block]{\sffamily\Large\bfseries}{}{0pt}
+  {\begin{tcolorbox}[enhanced,colback=rcazul,colframe=rcazul,coltext=white,boxrule=0pt,arc=0pt,
+     left=10pt,right=8pt,top=6pt,bottom=6pt,borderline west={6pt}{0pt}{rcnaranja}]}
+  [\end{tcolorbox}]
+\titlespacing*{\section}{0pt}{12pt}{8pt}
+% Subsecciones: texto turquesa con línea naranja
+\titleformat{\subsection}[block]{\sffamily\large\bfseries\color{rcazul}}{}{0pt}
+  {\textcolor{rcverde}{\rule[-2pt]{5pt}{14pt}}\hspace{8pt}}
+  [\vspace{2pt}{\color{rcnaranja}\titlerule[1.2pt]}]
+\titlespacing*{\subsection}{0pt}{10pt}{6pt}
+% Cajas de aviso
+\newtcolorbox{cajarapida}{enhanced,breakable,colback=rcverde!10,colframe=rcverde,boxrule=0pt,arc=2pt,
+  borderline west={5pt}{0pt}{rcverde},left=10pt,top=5pt,bottom=5pt,fontupper=\small}
+\newtcolorbox{cajaaviso}{enhanced,breakable,colback=rcnaranja!10,colframe=rcnaranja,boxrule=0pt,arc=2pt,
+  borderline west={5pt}{0pt}{rcnaranja},left=10pt,top=5pt,bottom=5pt,fontupper=\small}
+\newtcolorbox{cajanota}{enhanced,breakable,colback=rcazul!7,colframe=rcazul,boxrule=0pt,arc=2pt,
+  borderline west={5pt}{0pt}{rcazul},left=10pt,top=5pt,bottom=5pt,fontupper=\small}
+% Comandos de terminal en caja gris oscura
+\fvset{frame=single,framerule=0pt,framesep=6pt,rulecolor=\color{rcazulos}}
+% Listas con viñetas y números de color
+\setlist[itemize]{label={\color{rcnaranja}\small$\blacksquare$}}
+\setlist[enumerate]{label={\color{rcazul}\sffamily\bfseries\arabic*.}}
+% Tablas: cabecera azul, filas alternas claras, líneas naranjas
+\arrayrulecolor{rcnaranja}
+\newcommand{\cab}[1]{\color{white}\sffamily\bfseries #1}
+% Pies de captura
+\captionsetup{font=small,labelfont={bf,color=rcnaranja},labelsep=period}
+% Encabezado y pie de página
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\small\bfseries\textcolor{rcazul}{RankComb}\textcolor{rcgris}{ \textperiodcentered{} Manual de usuario}}
+\fancyhead[R]{\sffamily\small\textcolor{rcverde}{Estructuras Discretas I \textperiodcentered{} Proyecto 6}}
+\fancyfoot[C]{\tikz\node[fill=rcazul,text=white,font=\sffamily\small\bfseries,rounded corners=2pt,inner sep=4pt]{\thepage};}
+\fancyhead[C]{}
+\renewcommand{\headrule}{\vspace*{-2pt}{\color{rcnaranja}\rule{\headwidth}{1.5pt}}}
+\setlength{\headheight}{14pt}
+% Menos huecos: los flotantes pueden ocupar más de la página
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\makeatletter\setlength{\@fptop}{0pt plus 1fil}\setlength{\@fpsep}{14pt plus 2fil}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
 \begin{document}
 \begin{titlepage}
 \thispagestyle{empty}
@@ -129,6 +184,7 @@
   \node[anchor=east,text=rcverde,font=\sffamily\bfseries] at ([xshift=-2.2cm,yshift=1.0cm]current page.south east) {Funciona sin conexión a internet};
 \end{tikzpicture}
 \end{titlepage}
+\FloatBarrier
 \section{1. Introducción y propósito del sistema}
 
 RankComb permite trabajar con \textbf{objetos combinatorios}: permutaciones, combinaciones, subconjuntos, códigos Gray y sus variantes con repetición o con restricciones. Todos ellos se pueden ordenar en una lista, y cada objeto ocupa una posición llamada \textbf{rango}, contada desde 0.
@@ -153,14 +209,17 @@ Con el sistema usted puede:
 
 No hace falta saber programar: todo se maneja con cuadros de texto, deslizadores y botones. Este manual está pensado para estudiantes y docentes sin experiencia técnica.
 
+\FloatBarrier
 \section{2. Requisitos e instalación}
 
+\rowcolors{2}{rcclaro}{white}
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.3000}}
   >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.7000}}@{}}
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Requisito
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Detalle
+\rowcolor{rcazul}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\cab{Requisito}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\cab{Detalle}
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -172,7 +231,9 @@ Navegador & Chrome, Edge o Firefox actualizado \\
 Conexión a internet & Solo para la instalación. Después el sistema funciona sin conexión \\
 \end{longtable}
 
+\begin{cajarapida}
 \textbf{Forma rápida en Windows.} Abra la carpeta del sistema y haga doble clic en \texttt{INICIAR.bat}. La primera vez instala todo lo necesario (necesita internet y tarda unos minutos); las siguientes veces solo abre el programa. Si usa este archivo, puede pasar directamente a la Sección 3, paso 2.
+\end{cajarapida}
 
 \textbf{Instalación paso a paso} (una sola vez):
 
@@ -201,8 +262,11 @@ py -m pip install -r requirements.txt
   Espere a que termine y vuelva a aparecer el cursor (de 1 a 3 minutos).
 \end{enumerate}
 
+\begin{cajaaviso}
 \textbf{Precaución:} si la terminal que se abre es PowerShell (el texto «PS» aparece al inicio de la línea), escriba \texttt{cmd}, presione Enter y continúe.
+\end{cajaaviso}
 
+\FloatBarrier
 \section{3. Ejecución de la aplicación}
 
 \begin{enumerate}
@@ -222,6 +286,7 @@ streamlit run app.py
   No cierre la terminal mientras use el sistema. Para cerrarlo, vuelva a la terminal y presione \texttt{Ctrl\ +\ C}.
 \end{enumerate}
 
+\FloatBarrier
 \section{4. Pantalla principal}
 
 La pantalla tiene dos zonas:
@@ -244,8 +309,10 @@ La sección de inicio muestra cuatro tarjetas (7 familias de objetos combinatori
 
 Los gráficos son interactivos: al pasar el puntero sobre un punto o una barra se muestra su valor, y con la rueda del ratón o el menú del gráfico se puede ampliar una zona.
 
+\FloatBarrier
 \section{5. Uso de cada funcionalidad}
 
+\needspace{10\baselineskip}
 \subsection{5.1 Inicio y validación}
 
 Comprueba que el sistema calcula correctamente los casos de referencia del curso.
@@ -266,6 +333,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \caption{Resultado de la validación: rango de CAB = 4, rango de \{2, 4, 5\} = 13 y rank(unrank(r)) = r hasta n = 8.}
 \end{figure}
 
+\needspace{10\baselineskip}
 \subsection{5.2 Permutaciones}
 
 \begin{enumerate}
@@ -333,6 +401,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \caption{Con 20 elementos (\(20! \approx 2{,}43 \times 10^{18}\) permutaciones), el unranking tarda microsegundos y recorrer la lista tardaría unos 40\,000 años.}
 \end{figure}
 
+\needspace{10\baselineskip}
 \subsection{5.3 Combinaciones}
 
 \begin{enumerate}
@@ -343,7 +412,9 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
   Pestaña \textbf{Ranking y unranking}: en \textbf{Ranking} escriba una combinación separando sus elementos \textbf{con comas} (por ejemplo \texttt{2,\ 4,\ 5}); en \textbf{Unranking}, un rango. También se muestran la ubicación en la lista y las combinaciones vecinas.
 \end{enumerate}
 
+\begin{cajaaviso}
 \textbf{Precaución:} en este campo los espacios no separan elementos. Si escribe \texttt{2\ 4\ 5}, el sistema lo lee como un solo elemento.
+\end{cajaaviso}
 
 \begin{figure}
 \centering
@@ -366,6 +437,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \caption{Desarrollo paso a paso: rank(\{2, 4, 5\}) = C(5, 2) + C(3, 1) = 13, con los coeficientes resaltados en el triángulo de Pascal.}
 \end{figure}
 
+\needspace{10\baselineskip}
 \subsection{5.4 Subconjuntos y código Gray}
 
 \begin{enumerate}
@@ -399,6 +471,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \caption{Recorrido completo del hipercubo \(Q_4\) por el código Gray.}
 \end{figure}
 
+\needspace{10\baselineskip}
 \subsection{5.5 Con repetición}
 
 \begin{enumerate}
@@ -417,6 +490,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \caption{Sección de permutaciones y combinaciones con repetición.}
 \end{figure}
 
+\needspace{10\baselineskip}
 \subsection{5.6 Con restricciones}
 
 \begin{enumerate}
@@ -433,6 +507,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \caption{Sección de generación con restricciones.}
 \end{figure}
 
+\needspace{10\baselineskip}
 \subsection{5.7 Muestreo uniforme}
 
 \begin{enumerate}
@@ -445,7 +520,9 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
   Tres tarjetas muestran el estadístico \(\chi^2\), el valor \(p\) y la decisión: si \(p > 0{,}05\), no se rechaza la uniformidad. El gráfico muestra cuántas veces salió cada objeto y, con una línea punteada, el valor esperado.
 \end{enumerate}
 
+\begin{cajanota}
 \textbf{Nota:} si \(p \le 0{,}05\) se rechaza la uniformidad. Por puro azar esto ocurre en cerca del 5\,\% de las semillas; pruebe con otra semilla antes de sacar conclusiones.
+\end{cajanota}
 
 \begin{figure}
 \centering
@@ -453,6 +530,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \caption{Muestreo de 100 000 permutaciones de 5 elementos: p = 0,395, no se rechaza la uniformidad.}
 \end{figure}
 
+\needspace{10\baselineskip}
 \subsection{5.8 Aplicaciones}
 
 \textbf{Variantes de examen.} Edite la tabla: un tema por fila, sus preguntas separadas por punto y coma, y cuántas elegir. Marque la casilla si también quiere cambiar el orden de las preguntas. Elija cuántas variantes generar (hasta 10 por vez) y la semilla. Presione \textbf{Descargar CSV} para guardarlas.
@@ -471,6 +549,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \caption{Cálculo del espacio de contraseñas.}
 \end{figure}
 
+\needspace{10\baselineskip}
 \subsection{5.9 Experimentos}
 
 \begin{enumerate}
@@ -491,14 +570,17 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \caption{Sección de experimentos después de ejecutarlos.}
 \end{figure}
 
+\FloatBarrier
 \section{6. Carga de datos y exportación de resultados}
 
+\rowcolors{2}{rcclaro}{white}
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.3200}}
   >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.6800}}@{}}
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Qué
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Cómo
+\rowcolor{rcazul}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\cab{Qué}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\cab{Cómo}
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -511,11 +593,16 @@ Descargar variantes de examen & Botón \textbf{Descargar CSV} en Aplicaciones \\
 Descargar mediciones & Botón \textbf{Descargar datos (CSV)} en Experimentos \\
 \end{longtable}
 
+\begin{cajanota}
 \textbf{Regenerar todas las tablas y figuras (opcional).} En la terminal, dentro de la carpeta del sistema, escriba \texttt{python\ -m\ experimentos.ejecutar\_todo} (tarda varios minutos) o \texttt{python\ -m\ experimentos.ejecutar\_todo\ -\/-rapido} (versión corta). Los CSV quedan en \nolinkurl{datos/} y las figuras en \nolinkurl{experimentos/figuras/}.
+\end{cajanota}
 
+\FloatBarrier
 \section{7. Mensajes de error frecuentes y su solución}
 
+\begin{cajaaviso}
 Los errores de datos aparecen en un recuadro rojo que empieza con «Dato no válido:». El programa no se cierra: basta con corregir el dato.
+\end{cajaaviso}
 
 \begin{figure}
 \centering
@@ -523,12 +610,14 @@ Los errores de datos aparecen en un recuadro rojo que empieza con «Dato no vál
 \caption{Ejemplo de mensaje de error: al escribir ABD con el conjunto A, B, C aparece «Dato no válido: la permutación debe usar exactamente los elementos del conjunto».}
 \end{figure}
 
+\rowcolors{2}{rcclaro}{white}
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.4200}}
   >{\raggedright\arraybackslash\hspace{0pt}}p{(\columnwidth - 2\tabcolsep) * \real{0.5800}}@{}}
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Mensaje o problema
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}Solución
+\rowcolor{rcazul}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\cab{Mensaje o problema}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\cab{Solución}
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -551,16 +640,34 @@ El navegador no se abre & Abra manualmente \nolinkurl{http://localhost:8501} \\
 «Port 8501 is already in use» & Cierre la otra ventana del sistema, o use \texttt{streamlit\ run\ app.py\ -\/-server.port\ 8502} y abra \nolinkurl{http://localhost:8502} \\
 \end{longtable}
 
+\FloatBarrier
 \section{8. Preguntas frecuentes}
 
-\textbf{¿Por qué los rangos empiezan en 0?} Así la correspondencia es con \(\{0, 1, \dots, N-1\}\), que es la convención del curso y del enunciado.
+\textcolor{rcazul}{\textbf{\sffamily ¿Por qué los rangos empiezan en 0?}} Así la correspondencia es con \(\{0, 1, \dots, N-1\}\), que es la convención del curso y del enunciado.
 
-\textbf{¿Hasta qué tamaño funciona?} Rank y unrank funcionan con conjuntos grandes (por ejemplo 20 elementos, con \(20! \approx 2{,}4 \times 10^{18}\) permutaciones). Las listas en pantalla se limitan a 5000 objetos, y el árbol de decisiones y el hipercubo, a \(n \le 4\).
+\textcolor{rcazul}{\textbf{\sffamily ¿Hasta qué tamaño funciona?}} Rank y unrank funcionan con conjuntos grandes (por ejemplo 20 elementos, con \(20! \approx 2{,}4 \times 10^{18}\) permutaciones). Las listas en pantalla se limitan a 5000 objetos, y el árbol de decisiones y el hipercubo, a \(n \le 4\).
 
-\textbf{¿Qué es la semilla?} Un número que fija el azar. Con la misma semilla se obtienen las mismas muestras, lo que permite repetir un resultado.
+\textcolor{rcazul}{\textbf{\sffamily ¿Qué es la semilla?}} Un número que fija el azar. Con la misma semilla se obtienen las mismas muestras, lo que permite repetir un resultado.
 
-\textbf{¿Necesito internet?} Solo para instalar. Luego el sistema funciona sin conexión.
+\textcolor{rcazul}{\textbf{\sffamily ¿Necesito internet?}} Solo para instalar. Luego el sistema funciona sin conexión.
 
-\textbf{¿Dónde están los datos de los experimentos?} En la carpeta \nolinkurl{datos/}, en formato CSV, que se abre con Excel. Si todo aparece en una sola columna, use \emph{Datos > Desde texto/CSV} y elija la coma como separador.
+\textcolor{rcazul}{\textbf{\sffamily ¿Dónde están los datos de los experimentos?}} En la carpeta \nolinkurl{datos/}, en formato CSV, que se abre con Excel. Si todo aparece en una sola columna, use \emph{Datos > Desde texto/CSV} y elija la coma como separador.
+
+
+\vspace{6pt}
+\begin{tcolorbox}[enhanced,colback=rcazul,colframe=rcazul,coltext=white,arc=3pt,boxrule=0pt,
+  borderline north={4pt}{0pt}{rcnaranja},left=12pt,right=12pt,top=8pt,bottom=8pt,
+  title={\sffamily\bfseries\large Guía rápida},coltitle=white,colbacktitle=rcazulos,attach boxed title to top left={yshift=-2pt,xshift=10pt},boxed title style={arc=2pt,boxrule=0pt}]
+\sffamily\small\rowcolors{1}{rcazul}{rcazul}
+\begin{tabular}{@{}>{\color{rcverde}\bfseries}p{0.30\linewidth}>{\color{white}}p{0.62\linewidth}@{}}
+Abrir en Windows & Doble clic en \texttt{INICIAR.bat} \\
+Instalar (una vez) & \texttt{python -m pip install -r requirements.txt} \\
+Ejecutar & \texttt{streamlit run app.py} \\
+Si no se reconoce & Use \texttt{py -m pip} o \texttt{py -m streamlit} \\
+Dirección & \texttt{http://localhost:8501} \\
+Cerrar & \texttt{Ctrl + C} en la terminal \\
+Rangos & Empiezan en 0 \\
+\end{tabular}
+\end{tcolorbox}
 
 \end{document}
