@@ -1,4 +1,4 @@
-"""Fórmulas de conteo básicas (Unidad II del curso).
+"""Fórmulas de conteo básicas.
 
 Se programan aquí para no depender de math.comb en el núcleo; math.comb y
 sympy se usan solo en las pruebas de contraste.

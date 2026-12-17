@@ -27,6 +27,22 @@ def test_validacion_en_la_interfaz():
     assert any("reproduce exactamente" in s.value for s in at.success)
 
 
+def test_validacion_por_defecto_es_inmediata():
+    import time
+    at = AppTest.from_file(APP, default_timeout=60)
+    at.run()
+    inicio = time.perf_counter()
+    at.button[0].click().run()
+    assert any("reproduce exactamente" in s.value for s in at.success)
+    assert time.perf_counter() - inicio < 5
+
+
+def test_sin_textos_del_curso():
+    texto = Path(APP).read_text(encoding="utf-8")
+    for frase in ("Proyecto 6", "Estructuras Discretas", "enunciado", "2026-2"):
+        assert frase not in texto
+
+
 def _abrir(seccion):
     at = AppTest.from_file(APP, default_timeout=90)
     at.run()

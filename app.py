@@ -129,11 +129,17 @@ def _tiempo(segundos: float) -> str:
 
 # --- páginas -------------------------------------------------------------------
 
+@st.cache_data(show_spinner=False)
+def _casos_validacion(n_max: int) -> list[dict]:
+    """La validación exhaustiva solo se calcula una vez por cada n."""
+    return validacion.casos(n_max)
+
+
 def pagina_inicio():
     cabecera("Ranking, unranking y generación ordenada de objetos combinatorios",
              "Cada objeto de una lista en orden lexicográfico tiene una posición, su <b>rango</b>, contada desde 0. "
              "El sistema calcula el rango de un objeto, el objeto de un rango dado sin recorrer la lista y la "
-             "lista completa en orden.", "Proyecto 6 · Estructuras Discretas I")
+             "lista completa en orden.")
     c1, c2, c3, c4 = st.columns(4)
     with c1:
         cifra("7", "familias de objetos combinatorios")
@@ -173,14 +179,16 @@ def pagina_inicio():
         st.latex(r"\operatorname{rank}(\{2,4,5\}) = \binom{5}{2}+\binom{3}{1} = 13")
 
     st.subheader("Casos de validación mínima")
-    st.caption("Los tres casos que exige el enunciado. Rango de CAB entre las permutaciones de ABC, rango de "
+    st.caption("Rango de CAB entre las permutaciones de ABC, rango de "
                "{2, 4, 5} entre las 3-combinaciones de {1, …, 6} y rank(unrank(r)) = r para todos los rangos.")
-    n_max = st.select_slider("Comprobar rank(unrank(r)) = r hasta n =", [6, 7, 8, 9, 10], 10,
-                             help="Con n = 10 se revisan 3 628 800 permutaciones (unos 20 segundos).")
+    n_max = st.select_slider("Comprobar rank(unrank(r)) = r hasta n =", [6, 7, 8, 9, 10], 8,
+                             help="Con n = 8 la comprobación es inmediata (46 234 permutaciones). Con n = 9 tarda "
+                                  "unos 2 segundos y con n = 10 unos 20 (3 628 800 permutaciones). Cada resultado "
+                                  "se guarda, así que repetir la misma comprobación es instantáneo.")
     if st.button("Ejecutar validación", type="primary"):
         with st.spinner(f"Comprobando rank(unrank(r)) = r para todos los rangos con n ≤ {n_max}…"):
             inicio = time.time()
-            casos = validacion.casos(n_max)
+            casos = _casos_validacion(n_max)
         v1, v2, v3 = st.columns(3)
         with v1:
             resultado("rank(CAB) entre las permutaciones de ABC", permutaciones.rank("CAB"), "valor teórico: 4")
@@ -717,6 +725,5 @@ with st.sidebar:
                 '<div class="rc-sub">Ranking, unranking y generación ordenada de objetos combinatorios</div>',
                 unsafe_allow_html=True)
     eleccion = st.radio("Menú", list(PAGINAS))
-    st.markdown('<div class="rc-pie">Proyecto 6 · Estructuras Discretas I · 2026-2<br>'
-                'Funciona sin conexión a internet.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="rc-pie">Funciona sin conexión a internet.</div>', unsafe_allow_html=True)
 PAGINAS[eleccion]()
