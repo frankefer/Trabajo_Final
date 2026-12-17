@@ -70,16 +70,16 @@
 \setkeys{Gin}{width=\linewidth,height=0.62\textheight,keepaspectratio}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \addto\captionsspanish{\renewcommand{\figurename}{Captura}}
-\title{Manual de usuario}
+\title{RankComb\\[4pt]\large Manual de usuario}
 \author{}
 \date{\normalsize Sistema de ranking, unranking y generación ordenada de objetos
-combinatorios · Estructuras Discretas I · Proyecto 6 · Versión 1.0,
+combinatorios · Estructuras Discretas I · Proyecto 6 · Versión 1.1,
 diciembre de 2026}
 \begin{document}
 \maketitle
 \section{1. Introducción y propósito del sistema}
 
-Este sistema permite trabajar con \textbf{objetos combinatorios}: permutaciones, combinaciones, subconjuntos, códigos Gray y sus variantes con repetición o con restricciones. Todos ellos se pueden ordenar en una lista, y cada objeto ocupa una posición llamada \textbf{rango}, contada desde 0.
+RankComb permite trabajar con \textbf{objetos combinatorios}: permutaciones, combinaciones, subconjuntos, códigos Gray y sus variantes con repetición o con restricciones. Todos ellos se pueden ordenar en una lista, y cada objeto ocupa una posición llamada \textbf{rango}, contada desde 0.
 
 Con el sistema usted puede:
 
@@ -99,7 +99,7 @@ Con el sistema usted puede:
   repetir los experimentos que comparan la velocidad del sistema con la de otras herramientas.
 \end{itemize}
 
-No hace falta saber programar: todo se maneja con cuadros de texto, deslizadores y botones.
+No hace falta saber programar: todo se maneja con cuadros de texto, deslizadores y botones. Este manual está pensado para estudiantes y docentes sin experiencia técnica.
 
 \section{2. Requisitos e instalación}
 
@@ -115,41 +115,59 @@ No hace falta saber programar: todo se maneja con cuadros de texto, deslizadores
 \bottomrule\noalign{}
 \endlastfoot
 Sistema operativo & Windows 10 u 11, macOS o Linux \\
-Python & Versión 3.11 o superior (descargar de \texttt{python.org}; en Windows marque «Add Python to PATH» al instalar) \\
+Python & Versión 3.11 o superior (se recomienda 3.12 o 3.13). Descárguelo de \texttt{python.org}. En Windows, marque la casilla \textbf{Add python.exe to PATH} en la primera pantalla del instalador \\
 Navegador & Chrome, Edge o Firefox actualizado \\
 Conexión a internet & Solo para la instalación. Después el sistema funciona sin conexión \\
 \end{longtable}
 
-\textbf{Pasos de instalación} (una sola vez):
+\textbf{Forma rápida en Windows.} Abra la carpeta del sistema y haga doble clic en \texttt{INICIAR.bat}. La primera vez instala todo lo necesario (necesita internet y tarda unos minutos); las siguientes veces solo abre el programa. Si usa este archivo, puede pasar directamente a la Sección 3, paso 2.
+
+\textbf{Instalación paso a paso} (una sola vez):
 
 \begin{enumerate}
 \item
-  Copie la carpeta del sistema a su computadora, o descárguela del repositorio.
+  Copie la carpeta del sistema a su computadora, o descárguela del repositorio. Si viene en un archivo \texttt{.zip}, extráigala primero (clic derecho, \emph{Extraer todo}).
 \item
-  Abra una terminal en esa carpeta. En Windows: abra la carpeta, escriba \texttt{cmd} en la barra de dirección y presione Enter.
+  Abra una terminal en esa carpeta. En Windows: abra la carpeta en el Explorador, haga clic en la barra de direcciones (donde aparece la ruta), borre lo que hay, escriba \texttt{cmd} y presione Enter. Se abrirá una ventana negra ubicada en esa carpeta.
 \item
-  Escriba el siguiente comando y presione Enter:
+  Compruebe que está en la carpeta correcta: escriba \texttt{dir} (en macOS o Linux, \texttt{ls}) y presione Enter. Deben aparecer \texttt{app.py} y \texttt{requirements.txt}.
+\item
+  Compruebe Python: escriba \texttt{python\ -\/-version} y presione Enter. Debe aparecer algo como \texttt{Python\ 3.12.x}. Si aparece «no se reconoce como un comando», pruebe con \texttt{py\ -\/-version}; si tampoco funciona, reinstale Python marcando \textbf{Add python.exe to PATH}.
+\item
+  Instale las librerías. Escriba el siguiente comando y presione Enter:
 
 \begin{Verbatim}[breaklines]
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 \end{Verbatim}
 
-  Espere a que termine (de 1 a 3 minutos).
+  Si en el paso anterior tuvo que usar \texttt{py}, escriba en cambio:
+
+\begin{Verbatim}[breaklines]
+py -m pip install -r requirements.txt
+\end{Verbatim}
+
+  Espere a que termine y vuelva a aparecer el cursor (de 1 a 3 minutos).
 \end{enumerate}
+
+\textbf{Precaución:} si la terminal que se abre es PowerShell (el texto «PS» aparece al inicio de la línea), escriba \texttt{cmd}, presione Enter y continúe.
 
 \section{3. Ejecución de la aplicación}
 
 \begin{enumerate}
 \item
-  En la misma terminal escriba:
+  En la misma terminal escriba lo siguiente y presione Enter:
 
 \begin{Verbatim}[breaklines]
 streamlit run app.py
 \end{Verbatim}
+
+  Si aparece «no se reconoce como un comando», use \texttt{python\ -m\ streamlit\ run\ app.py} (o \texttt{py\ -m\ streamlit\ run\ app.py}).
 \item
   El navegador se abre solo en la dirección \nolinkurl{http://localhost:8501}. Si no se abre, escriba esa dirección en el navegador.
 \item
-  Para cerrar el sistema, vuelva a la terminal y presione \texttt{Ctrl\ +\ C}.
+  La primera vez, Streamlit puede pedir un correo: presione Enter sin escribir nada. Si Windows pregunta por el Firewall, elija \textbf{Permitir}.
+\item
+  No cierre la terminal mientras use el sistema. Para cerrarlo, vuelva a la terminal y presione \texttt{Ctrl\ +\ C}.
 \end{enumerate}
 
 \section{4. Pantalla principal}
@@ -164,12 +182,12 @@ La pantalla tiene dos zonas:
   \textbf{Área de trabajo (derecha):} muestra la sección elegida, con sus datos de entrada, resultados y gráficos. Varias secciones se organizan en \textbf{pestañas} (por ejemplo «Ranking y unranking», «Paso a paso», «Lista ordenada»): haga clic en el nombre de la pestaña para cambiar de vista.
 \end{itemize}
 
-La sección de inicio resume el sistema en cuatro cifras, describe qué se puede hacer en cada sección y muestra las fórmulas en las que se basa.
+La sección de inicio muestra cuatro tarjetas (7 familias de objetos combinatorios, \(2{,}4 \times 10^{18}\) permutaciones con \(n = 20\) resueltas en microsegundos, 3/3 casos de validación reproducidos y 0 librerías externas en el núcleo matemático), describe qué se puede hacer en cada sección y muestra las fórmulas en las que se basa.
 
 \begin{figure}
 \centering
 \includegraphics{01_pantalla_principal.png}
-\caption{Pantalla principal: menú, cifras del sistema, descripción de las secciones y fundamento matemático.}
+\caption{Pantalla principal: menú, tarjetas del sistema, descripción de las secciones y fundamento matemático.}
 \end{figure}
 
 Los gráficos son interactivos: al pasar el puntero sobre un punto o una barra se muestra su valor, y con la rueda del ratón o el menú del gráfico se puede ampliar una zona.
@@ -183,11 +201,11 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \begin{enumerate}
 \tightlist
 \item
-  Con el deslizador elija hasta qué tamaño \(n\) se comprueba que \(\operatorname{rank}(\operatorname{unrank}(r)) = r\). Por defecto está en \(n = 8\) y el resultado aparece al instante (menos de un segundo). Con \(n = 9\) tarda unos 2 segundos y con \(n = 10\), que revisa 3 628 800 permutaciones, unos 20. Si se repite la misma comprobación, el resultado sale al instante porque queda guardado.
+  Con el deslizador elija hasta qué tamaño \(n\) (de 6 a 10) se comprueba que \(\operatorname{rank}(\operatorname{unrank}(r)) = r\). Por defecto está en \(n = 8\) y el resultado aparece al instante (menos de un segundo). Con \(n = 9\) tarda unos 2 segundos y con \(n = 10\), que revisa 3 628 800 permutaciones, unos 20. Si se repite la misma comprobación, el resultado sale al instante porque queda guardado.
 \item
   Presione \textbf{Ejecutar validación}.
 \item
-  Aparecen tres tarjetas con los resultados principales, la tabla con el valor teórico, el valor del sistema y si coinciden, y un mensaje final si todos los casos coinciden.
+  Aparecen tres tarjetas con los resultados principales, una tabla con el valor teórico, el valor del sistema y si coinciden, y un mensaje final en verde si todos los casos coinciden.
 \end{enumerate}
 
 \begin{figure}
@@ -203,9 +221,17 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \item
   En \textbf{Elementos del conjunto} escriba los elementos separados por comas, por ejemplo \texttt{A,\ B,\ C}. Los botones \textbf{Ejemplo ABC} y \textbf{Ejemplo n = 20} cargan conjuntos de ejemplo.
 \item
-  Arriba se muestran el número de elementos, el total de permutaciones \(n!\) y sus cifras.
+  Arriba se muestran el número de elementos, el total de permutaciones \(n!\) y cuántas cifras tiene.
 \item
-  Pestaña \textbf{Ranking y unranking}. En \textbf{Ranking} escriba una permutación (por ejemplo \texttt{C,\ A,\ B} o \texttt{CAB}): se muestra su rango y su código de Lehmer. En \textbf{Unranking} escriba un rango: se muestra la permutación de esa posición. Debajo, una barra ubica el rango dentro de la lista completa y una tabla muestra las permutaciones vecinas, obtenidas por unranking sin generar la lista. Con conjuntos muy grandes (por ejemplo 20 elementos) el rango se escribe en un cuadro de texto, porque supera el límite de los campos numéricos del navegador.
+  Pestaña \textbf{Ranking y unranking}.
+
+  \begin{itemize}
+  \tightlist
+  \item En \textbf{Ranking} escriba una permutación. Si todos los elementos son de un solo carácter puede escribirlos juntos (\texttt{CAB}); si no, sepárelos con comas (\texttt{C,\ A,\ B}). Se muestran su rango y su código de Lehmer.
+  \item En \textbf{Unranking} escriba un rango: se muestra la permutación de esa posición.
+  \item Debajo, una barra ubica el rango dentro de la lista completa y una tabla muestra las permutaciones vecinas, obtenidas por unranking sin generar la lista.
+  \item Con conjuntos muy grandes (por ejemplo 20 elementos) el rango se escribe en un cuadro de texto, porque supera el límite de los campos numéricos del navegador.
+  \end{itemize}
 \end{enumerate}
 
 \begin{figure}
@@ -231,7 +257,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \setcounter{enumi}{4}
 \tightlist
 \item
-  Pestaña \textbf{Árbol de decisiones} (para \(n \le 4\)): cada nivel del árbol fija una posición y las hojas son las permutaciones en orden. El camino de la permutación elegida aparece resaltado y las hojas anteriores, en naranja: su cantidad es el rango.
+  Pestaña \textbf{Árbol de decisiones} (solo para \(n \le 4\)): cada nivel del árbol fija una posición y las hojas son las permutaciones en orden. El camino de la permutación elegida aparece resaltado y las hojas anteriores, en naranja: su cantidad es el rango.
 \end{enumerate}
 
 \begin{figure}
@@ -244,7 +270,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \setcounter{enumi}{5}
 \tightlist
 \item
-  Pestaña \textbf{Rendimiento}: presione \textbf{Comparar tiempos} para medir el unranking y compararlo con recorrer la lista hasta ese rango. Con rangos muy grandes, el tiempo de recorrer la lista se estima con la velocidad medida de generación.
+  Pestaña \textbf{Rendimiento}: presione \textbf{Comparar tiempos} para medir el unranking y compararlo con recorrer la lista hasta ese rango. Con rangos muy grandes, el tiempo de recorrer la lista se estima con la velocidad de generación medida.
 \item
   Pestaña \textbf{Lista ordenada}: todas las permutaciones con su rango (hasta 5000) y el botón \textbf{Descargar CSV}.
 \end{enumerate}
@@ -252,7 +278,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \begin{figure}
 \centering
 \includegraphics{06_permutaciones_rendimiento.png}
-\caption{Con 20 elementos y un rango de \(2 \times 10^{{18}}\), el unranking tarda microsegundos y recorrer la lista tardaría decenas de miles de años.}
+\caption{Con 20 elementos (\(20! \approx 2{,}43 \times 10^{18}\) permutaciones), el unranking tarda microsegundos y recorrer la lista tardaría unos 40\,000 años.}
 \end{figure}
 
 \subsection{5.3 Combinaciones}
@@ -260,10 +286,12 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \begin{enumerate}
 \tightlist
 \item
-  Escriba los elementos del conjunto (por ejemplo \texttt{1,\ 2,\ 3,\ 4,\ 5,\ 6}) y elija \(k\), el tamaño de cada combinación, con el deslizador. Se muestra el total \(\binom{n}{k}\).
+  Escriba los elementos del conjunto (por ejemplo \texttt{1,\ 2,\ 3,\ 4,\ 5,\ 6}) y elija con el deslizador \(k\), el tamaño de cada combinación. Se muestra el total \(\binom{n}{k}\).
 \item
-  Pestaña \textbf{Ranking y unranking}: en \textbf{Ranking} escriba una combinación separada por comas; en \textbf{Unranking}, un rango. También se muestran la ubicación en la lista y las combinaciones vecinas.
+  Pestaña \textbf{Ranking y unranking}: en \textbf{Ranking} escriba una combinación separando sus elementos \textbf{con comas} (por ejemplo \texttt{2,\ 4,\ 5}); en \textbf{Unranking}, un rango. También se muestran la ubicación en la lista y las combinaciones vecinas.
 \end{enumerate}
+
+\textbf{Precaución:} en este campo los espacios no separan elementos. Si escribe \texttt{2\ 4\ 5}, el sistema lo lee como un solo elemento.
 
 \begin{figure}
 \centering
@@ -295,7 +323,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \item
   Pestaña \textbf{Tabla}: cada posición con su número binario, su subconjunto, su código Gray y el subconjunto que le corresponde.
 \item
-  Pestaña \textbf{Código de barras}: compara el orden binario con el orden Gray; en Gray cambia un solo elemento por paso.
+  Pestaña \textbf{Código de barras}: compara el orden binario con el orden Gray. Cada columna es un subconjunto y cada fila un elemento (negro = el elemento está). En orden Gray cambia un solo elemento por paso.
 \end{enumerate}
 
 \begin{figure}
@@ -308,15 +336,15 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \setcounter{enumi}{3}
 \tightlist
 \item
-  Pestaña \textbf{Hipercubo}: mueva el deslizador \textbf{Paso del recorrido} para ver cómo el código Gray recorre los vértices del hipercubo \(Q_n\) (hasta \(n = 4\)) pasando siempre por una arista.
+  Pestaña \textbf{Hipercubo}: mueva el deslizador \textbf{Paso del recorrido} para ver cómo el código Gray recorre los vértices del hipercubo \(Q_n\) (hasta \(n = 4\)), pasando siempre por una arista.
 \item
-  Pestaña \textbf{Calculadora}: calcula \(g(i) = i \oplus \lfloor i/2 \rfloor\) y su rango de vuelta.
+  Pestaña \textbf{Calculadora}: escriba una posición \(i\); se muestra su código Gray \(g(i) = i \oplus \lfloor i/2 \rfloor\) y la comprobación inversa, que recupera \(i\) a partir del código.
 \end{enumerate}
 
 \begin{figure}
 \centering
 \includegraphics{10_hipercubo_gray.png}
-\caption{Recorrido completo del hipercubo Q4 por el código Gray.}
+\caption{Recorrido completo del hipercubo \(Q_4\) por el código Gray.}
 \end{figure}
 
 \subsection{5.5 Con repetición}
@@ -324,9 +352,9 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \begin{enumerate}
 \tightlist
 \item
-  Escriba los símbolos o tipos (por ejemplo \texttt{A,\ B,\ C}) y elija \(k\).
+  Escriba los símbolos o tipos (por ejemplo \texttt{A,\ B,\ C}) y elija \(k\) (de 0 a 8).
 \item
-  A la izquierda, \textbf{permutaciones con repetición} (\(n^k\) palabras); a la derecha, \textbf{combinaciones con repetición} (\(\binom{n+k-1}{k}\) multiconjuntos).
+  A la izquierda están las \mbox{\textbf{permutaciones con repetición}} (\(n^k\) palabras). A la derecha están las \mbox{\textbf{combinaciones con repetición}} (\(\binom{n+k-1}{k}\) multiconjuntos).
 \item
   En cada lado escriba un rango para ver el objeto y la comprobación «rank de vuelta».
 \end{enumerate}
@@ -342,9 +370,9 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \begin{enumerate}
 \tightlist
 \item
-  \textbf{Sin consecutivos:} elija \(n\) y \(k\). Se muestra el total \(\binom{n-k+1}{k}\), la comprobación por fuerza bruta y la lista, con la combinación asociada a cada subconjunto.
+  \textbf{Sin consecutivos:} elija \(n\) (de 1 a 25) y \(k\). Se muestran el total \(\binom{n-k+1}{k}\), la comprobación por fuerza bruta y la lista, con la combinación asociada a cada subconjunto.
 \item
-  \textbf{Mínimo por grupo:} edite la tabla de grupos (nombre, cantidad de elementos y mínimo) haciendo doble clic en una celda. Puede agregar filas al final. Elija \(k\), el total a elegir, y escriba un rango para ver una selección.
+  \textbf{Mínimo por grupo:} edite la tabla de grupos (nombre, cantidad de elementos y mínimo) haciendo doble clic en una celda. Para agregar un grupo, use la fila vacía del final. Elija \(k\), el total a elegir, y escriba un rango para ver una selección.
 \end{enumerate}
 
 \begin{figure}
@@ -358,12 +386,14 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \begin{enumerate}
 \tightlist
 \item
-  Elija la estructura, \(n\), \(k\) (si corresponde), la cantidad de muestras y la semilla. Con la misma semilla siempre se obtiene el mismo resultado.
+  Elija la estructura, \(n\) (de 2 a 8), \(k\) (si corresponde), la cantidad de muestras (1000, 10\,000 o 100\,000) y la semilla. Con la misma semilla siempre se obtiene el mismo resultado.
 \item
   Presione \textbf{Muestrear}.
 \item
-  Tres tarjetas muestran el estadístico \(\chi^2\), el valor \(p\) y la decisión: si \(p > 0{,}05\), no se rechaza la uniformidad. El gráfico muestra cuántas veces salió cada objeto y la línea punteada, el valor esperado.
+  Tres tarjetas muestran el estadístico \(\chi^2\), el valor \(p\) y la decisión: si \(p > 0{,}05\), no se rechaza la uniformidad. El gráfico muestra cuántas veces salió cada objeto y, con una línea punteada, el valor esperado.
 \end{enumerate}
+
+\textbf{Nota:} si \(p \le 0{,}05\) se rechaza la uniformidad. Por puro azar esto ocurre en cerca del 5\,\% de las semillas; pruebe con otra semilla antes de sacar conclusiones.
 
 \begin{figure}
 \centering
@@ -373,7 +403,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 
 \subsection{5.8 Aplicaciones}
 
-\textbf{Variantes de examen.} Edite la tabla: un tema por fila, sus preguntas separadas por punto y coma, y cuántas elegir. Marque si también se cambia el orden. Elija cuántas variantes generar y la semilla. Presione \textbf{Descargar CSV} para guardarlas.
+\textbf{Variantes de examen.} Edite la tabla: un tema por fila, sus preguntas separadas por punto y coma, y cuántas elegir. Marque la casilla si también quiere cambiar el orden de las preguntas. Elija cuántas variantes generar (hasta 10 por vez) y la semilla. Presione \textbf{Descargar CSV} para guardarlas.
 
 \begin{figure}
 \centering
@@ -381,7 +411,7 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \caption{Generación de variantes de examen.}
 \end{figure}
 
-\textbf{Contraseñas.} Elija los tipos de símbolos, la longitud y la velocidad del atacante. Se muestra el tamaño del espacio \(A^L\), el tiempo promedio de un ataque de fuerza bruta, la contraseña de un rango dado y un gráfico del tiempo según la longitud, con la longitud elegida resaltada.
+\textbf{Contraseñas.} Elija los tipos de símbolos, la longitud (de 1 a 20) y la velocidad del atacante. Se muestran el tamaño del espacio \(A^L\), el tiempo promedio de un ataque de fuerza bruta, la contraseña de un rango dado y un gráfico del tiempo según la longitud, con la longitud elegida resaltada. El espacio aparece en notación científica: \texttt{2.821e+12} significa \(2{,}821 \times 10^{12}\).
 
 \begin{figure}
 \centering
@@ -396,9 +426,9 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \item
   Elija la estructura, las repeticiones por tamaño y el \(n\) máximo para enumerar.
 \item
-  Presione \textbf{Ejecutar experimento} (tarda de 10 a 60 segundos).
+  Presione \textbf{Ejecutar experimento} (tarda de 10 a 60 segundos; no cambie de sección mientras tanto).
 \item
-  El primer gráfico compara el tiempo del unranking con el de recorrer la lista (escala logarítmica); al pasar el puntero se ven los cuatro valores de cada \(n\). El segundo compara las operaciones contadas con el valor teórico.
+  El primer gráfico compara el tiempo del unranking con el de recorrer la lista (escala logarítmica). Al pasar el puntero se ven los cuatro tiempos de cada \(n\): unranking propio, SymPy (\texttt{unrank\_lex}), enumeración propia e \texttt{itertools}. El segundo gráfico compara las operaciones contadas con el valor teórico.
 \item
   Abra \textbf{Ver la tabla resumen} para ver los números y presione \textbf{Descargar datos (CSV)} para guardar las mediciones. Debajo se muestran las figuras ya generadas.
 \end{enumerate}
@@ -422,20 +452,23 @@ Comprueba que el sistema calcula correctamente los casos de referencia del curso
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Ingresar un conjunto & Escriba los elementos separados por comas o espacios. Si todos son números, se tratan como números \\
+Ingresar un conjunto & Escriba los elementos separados por comas, espacios o punto y coma. Si todos son números, se tratan como números \\
 Editar tablas (grupos, banco de preguntas) & Doble clic en la celda; para agregar una fila, use la fila vacía al final \\
-Descargar listas ordenadas & Botón \textbf{Descargar CSV} en la pestaña «Lista ordenada» de Permutaciones y Combinaciones \\
+Descargar listas ordenadas & Botón \textbf{Descargar CSV} en la pestaña «Lista ordenada» de Permutaciones y de Combinaciones \\
 Descargar variantes de examen & Botón \textbf{Descargar CSV} en Aplicaciones \\
 Descargar mediciones & Botón \textbf{Descargar datos (CSV)} en Experimentos \\
-Regenerar todas las tablas y figuras & En la terminal: \texttt{python\ -m\ experimentos.ejecutar\_todo}. Los CSV quedan en \nolinkurl{datos/} y las figuras en \nolinkurl{experimentos/figuras/} \\
 \end{longtable}
 
+\textbf{Regenerar todas las tablas y figuras (opcional).} En la terminal, dentro de la carpeta del sistema, escriba \texttt{python\ -m\ experimentos.ejecutar\_todo} (tarda varios minutos) o \texttt{python\ -m\ experimentos.ejecutar\_todo\ -\/-rapido} (versión corta). Los CSV quedan en \nolinkurl{datos/} y las figuras en \nolinkurl{experimentos/figuras/}.
+
 \section{7. Mensajes de error frecuentes y su solución}
+
+Los errores de datos aparecen en un recuadro rojo que empieza con «Dato no válido:». El programa no se cierra: basta con corregir el dato.
 
 \begin{figure}
 \centering
 \includegraphics{17_mensaje_error.png}
-\caption{Ejemplo de mensaje de error: la permutación usa un elemento que no está en el conjunto.}
+\caption{Ejemplo de mensaje de error: al escribir ABD con el conjunto A, B, C aparece «Dato no válido: la permutación debe usar exactamente los elementos del conjunto».}
 \end{figure}
 
 \begin{longtable}[]{@{}
@@ -449,27 +482,33 @@ Regenerar todas las tablas y figuras & En la terminal: \texttt{python\ -m\ exper
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
+«escriba al menos un elemento» & El cuadro de elementos está vacío: escriba al menos uno \\
+«hay elementos repetidos en el conjunto» & Quite los elementos repetidos del conjunto \\
 «la permutación debe usar exactamente los elementos del conjunto» & Revise que la permutación tenga los mismos elementos que el conjunto, sin faltar ni sobrar \\
-«la combinación debe tener k elementos» & Escriba tantos elementos como indica el deslizador \(k\) \\
-«el elemento \ldots{} no está en el conjunto» & Corrija el elemento o agréguelo al conjunto \\
+«la permutación tiene elementos repetidos» & Cada elemento debe aparecer una sola vez \\
+«la combinación debe tener k elementos» & Escriba tantos elementos como indica el deslizador \(k\), separados por comas \\
+«la combinación usa elementos que no están en el conjunto» o «el elemento \ldots{} no está en el conjunto» & Corrija el elemento o agréguelo al conjunto \\
+«la combinación tiene elementos repetidos» & Cada elemento debe aparecer una sola vez \\
 «el rango debe estar entre 0 y \ldots» & Escriba un rango dentro del intervalo indicado en el título del campo \\
-«hay elementos repetidos en el conjunto» & Quite los elementos repetidos \\
+«el rango debe ser un número entero no negativo» & En el cuadro de texto para rangos grandes escriba solo cifras, sin letras ni signos \\
 «en «tema» no se pueden elegir \ldots{} preguntas» & En el banco de preguntas, la cantidad a elegir no puede superar las preguntas del tema \\
-\texttt{pip} o \texttt{python} «no se reconoce como un comando» & Reinstale Python marcando «Add Python to PATH», o use \texttt{py\ -m\ pip} y \texttt{py\ -m\ streamlit\ run\ app.py} \\
+«Elija al menos un tipo de símbolo.» & En Contraseñas, marque al menos un tipo de símbolo \\
+\texttt{python}, \texttt{pip} o \texttt{streamlit} «no se reconoce como un comando» & Use \texttt{py\ -m\ pip\ install\ -r\ requirements.txt} y \texttt{py\ -m\ streamlit\ run\ app.py}, o reinstale Python marcando \textbf{Add python.exe to PATH} \\
+«No matching distribution found» al instalar & Su Python es anterior a 3.11. Instale Python 3.12 o 3.13 y repita la instalación \\
 El navegador no se abre & Abra manualmente \nolinkurl{http://localhost:8501} \\
-«Port 8501 is already in use» & Cierre la otra ventana del sistema o use \texttt{streamlit\ run\ app.py\ -\/-server.port\ 8502} \\
+«Port 8501 is already in use» & Cierre la otra ventana del sistema, o use \texttt{streamlit\ run\ app.py\ -\/-server.port\ 8502} y abra \nolinkurl{http://localhost:8502} \\
 \end{longtable}
 
 \section{8. Preguntas frecuentes}
 
 \textbf{¿Por qué los rangos empiezan en 0?} Así la correspondencia es con \(\{0, 1, \dots, N-1\}\), que es la convención del curso y del enunciado.
 
-\textbf{¿Hasta qué tamaño funciona?} Rank y unrank funcionan con conjuntos grandes (por ejemplo 20 elementos, con \(20! \approx 2{,}4 \times 10^{18}\) permutaciones). Las listas en pantalla se limitan a 5000 objetos.
+\textbf{¿Hasta qué tamaño funciona?} Rank y unrank funcionan con conjuntos grandes (por ejemplo 20 elementos, con \(20! \approx 2{,}4 \times 10^{18}\) permutaciones). Las listas en pantalla se limitan a 5000 objetos, y el árbol de decisiones y el hipercubo, a \(n \le 4\).
 
 \textbf{¿Qué es la semilla?} Un número que fija el azar. Con la misma semilla se obtienen las mismas muestras, lo que permite repetir un resultado.
 
 \textbf{¿Necesito internet?} Solo para instalar. Luego el sistema funciona sin conexión.
 
-\textbf{¿Dónde están los datos de los experimentos?} En la carpeta \nolinkurl{datos/}, en formato CSV, que se abre con Excel.
+\textbf{¿Dónde están los datos de los experimentos?} En la carpeta \nolinkurl{datos/}, en formato CSV, que se abre con Excel. Si todo aparece en una sola columna, use \emph{Datos > Desde texto/CSV} y elija la coma como separador.
 
 \end{document}
