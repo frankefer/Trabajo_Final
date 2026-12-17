@@ -127,6 +127,12 @@ PROBLEMAS COMUNES
   * ".venv\Scripts\activate no se reconoce" en PowerShell:
       Estas en PowerShell, no en cmd. Escribe  cmd  y Enter, y repite.
 
+  * INICIAR.bat dice que no encuentra Python, pero en PowerShell si funciona:
+      abre PowerShell en la carpeta Software y escribe
+          python -m streamlit run app.py
+      (INICIAR.bat ya prueba py, python, python3, el Python de PowerShell
+      y las carpetas habituales de Python y Anaconda).
+
   * El navegador no se abre: entra manualmente a http://localhost:8501
 
   * Puerto ocupado: streamlit run app.py --server.port 8502

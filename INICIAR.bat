@@ -1,26 +1,83 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-echo === Proyecto 6: Ranking y Unranking ===
-if not exist ".venv\Scripts\python.exe" (
-    echo Primera vez: creando entorno e instalando librerias, espera unos minutos...
-    python -m venv .venv || py -m venv .venv
-    if not exist ".venv\Scripts\python.exe" (
-        echo.
-        echo ERROR: no se encontro Python. Instala Python 3.11+ marcando "Add python.exe to PATH".
-        pause
-        exit /b 1
-    )
-    ".venv\Scripts\python.exe" -m pip install --upgrade pip
-    ".venv\Scripts\python.exe" -m pip install -r requirements.txt
-    if errorlevel 1 (
-        echo.
-        echo ERROR al instalar las librerias. Revisa tu internet o la version de Python.
-        pause
-        exit /b 1
-    )
+title Ranking y unranking combinatorio
+echo === Ranking y unranking combinatorio ===
+echo.
+
+rem ---------------------------------------------------------------
+rem 1) Si ya existe el entorno .venv de esta carpeta, se usa ese.
+rem ---------------------------------------------------------------
+if exist ".venv\Scripts\python.exe" (
+    set PY=".venv\Scripts\python.exe"
+    goto :verificar
 )
+
+rem ---------------------------------------------------------------
+rem 2) Buscar un Python 3.11+ que funcione de verdad.
+rem    (se ignora el acceso directo falso de Microsoft Store)
+rem ---------------------------------------------------------------
+set PY=
+call :probar py -3
+if not defined PY call :probar python
+if not defined PY call :probar python3
+if not defined PY call :buscar_con_powershell
+if not defined PY for /d %%D in ("%LOCALAPPDATA%\Programs\Python\Python3*" "%ProgramFiles%\Python3*" "%USERPROFILE%\anaconda3" "%USERPROFILE%\miniconda3" "%LOCALAPPDATA%\anaconda3" "%LOCALAPPDATA%\miniconda3" "%ProgramData%\anaconda3" "%ProgramData%\miniconda3") do if not defined PY if exist "%%~D\python.exe" call :probar "%%~D\python.exe"
+
+if not defined PY (
+    echo ERROR: no se encontro Python 3.11 o superior.
+    echo Instala Python desde https://www.python.org/downloads/
+    echo marcando la casilla "Add python.exe to PATH", y vuelve a intentar.
+    echo.
+    pause
+    exit /b 1
+)
+echo Python encontrado: %PY%
+
+rem 3) Si ese Python ya tiene las librerias, se abre el programa directo.
+%PY% -c "import streamlit, plotly, pandas, numpy, scipy, matplotlib" >nul 2>&1
+if not errorlevel 1 goto :lanzar
+
+rem 4) Si no, se crea el entorno .venv dentro de esta carpeta.
+echo Primera vez: creando el entorno .venv, espera unos minutos...
+%PY% -m venv .venv
+if not exist ".venv\Scripts\python.exe" (
+    echo.
+    echo ERROR: no se pudo crear el entorno .venv con %PY%
+    pause
+    exit /b 1
+)
+set PY=".venv\Scripts\python.exe"
+
+:verificar
+%PY% -c "import streamlit, plotly, pandas, numpy, scipy, matplotlib" >nul 2>&1
+if not errorlevel 1 goto :lanzar
+echo Instalando librerias (solo la primera vez, necesita internet)...
+%PY% -m pip install --upgrade pip
+%PY% -m pip install -r requirements.txt
+if errorlevel 1 (
+    echo.
+    echo ERROR al instalar las librerias. Revisa tu internet o la version de Python.
+    pause
+    exit /b 1
+)
+
+:lanzar
+echo.
 echo Abriendo el programa en el navegador (http://localhost:8501)...
 echo Para cerrarlo, presiona Ctrl + C en esta ventana.
-".venv\Scripts\python.exe" -m streamlit run app.py
+%PY% -m streamlit run app.py
 pause
+exit /b 0
+
+rem ---------------------------------------------------------------
+:probar
+rem Acepta el comando solo si ejecuta Python 3.11 o superior.
+%* -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)" >nul 2>&1
+if not errorlevel 1 set PY=%*
+exit /b 0
+
+:buscar_con_powershell
+rem Encuentra el Python que si funciona en PowerShell (por ejemplo, Anaconda).
+for /f "usebackq delims=" %%P in (`powershell -NoLogo -Command "Get-Command python, python3 -ErrorAction SilentlyContinue | ForEach-Object { $_.Source }" 2^>nul`) do if not defined PY call :probar "%%P"
+exit /b 0
