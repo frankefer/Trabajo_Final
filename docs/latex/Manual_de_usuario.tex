@@ -70,13 +70,31 @@
 \setkeys{Gin}{width=\linewidth,height=0.62\textheight,keepaspectratio}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \addto\captionsspanish{\renewcommand{\figurename}{Captura}}
-\title{RankComb\\[4pt]\large Manual de usuario}
-\author{}
-\date{\normalsize Sistema de ranking, unranking y generación ordenada de objetos
-combinatorios · Estructuras Discretas I · Proyecto 6 · Versión 1.1,
-diciembre de 2026}
+\usepackage{xcolor}
+\definecolor{rcazul}{HTML}{1E3A8A}
+\definecolor{rcgris}{HTML}{5B6478}
 \begin{document}
-\maketitle
+\begin{titlepage}
+\thispagestyle{empty}
+\noindent{\color{rcazul}\rule{\linewidth}{6pt}}\par
+\vspace*{0.22\textheight}
+\begin{flushleft}
+{\sffamily\bfseries\small\color{rcgris}\MakeUppercase{Estructuras Discretas I \textperiodcentered{} Proyecto 6}}\par
+\vspace{10pt}
+{\sffamily\bfseries\fontsize{48}{54}\selectfont\color{rcazul}RankComb}\par
+\vspace{6pt}
+{\sffamily\Huge Manual de usuario}\par
+\vspace{14pt}
+{\color{rcazul}\rule{0.35\linewidth}{1.5pt}}\par
+\vspace{14pt}
+{\large Sistema de ranking, unranking y generación ordenada\\ de objetos combinatorios}\par
+\end{flushleft}
+\vfill
+\begin{flushleft}
+{\sffamily\color{rcgris}Versión 1.1 \textperiodcentered{} Diciembre de 2026}\par
+\end{flushleft}
+\noindent{\color{rcazul}\rule{\linewidth}{2pt}}
+\end{titlepage}
 \section{1. Introducción y propósito del sistema}
 
 RankComb permite trabajar con \textbf{objetos combinatorios}: permutaciones, combinaciones, subconjuntos, códigos Gray y sus variantes con repetición o con restricciones. Todos ellos se pueden ordenar en una lista, y cada objeto ocupa una posición llamada \textbf{rango}, contada desde 0.
