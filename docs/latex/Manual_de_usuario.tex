@@ -139,30 +139,26 @@
     \includegraphics[width=\linewidth,height=#3,keepaspectratio]{#2}%
   \fi}
 \newif\ifcapdiferida
-\newcommand{\capflotante}[3]{%
-  \begin{figure}[tp]\centering\capimg{#1}{#2}{0.43\textheight}\par\vspace{2pt}\caption{#3}\end{figure}}
+\newlength\capmax
 \newcommand{\captura}[3]{%
   \par
   \sbox\capbox{\capimg{#1}{#2}{10\textheight}}%
-  \ifdim\ht\capbox>1.35\linewidth
-    \capdiferidatrue
-    \begin{figure}[p]\centering\capimg{#1}{#2}{0.86\textheight}\par\vspace{2pt}\caption{#3}\end{figure}%
-  \else\ifcapdiferida
-    \capflotante{#1}{#2}{#3}%
-  \else
-  \sbox\capbox{\capimg{#1}{#2}{0.60\textheight}}%
+  \ifdim\ht\capbox>1.35\linewidth \setlength\capmax{0.80\textheight}\else\setlength\capmax{0.70\textheight}\fi
+  \sbox\capbox{\capimg{#1}{#2}{\capmax}}%
   \setlength\capalto{\ht\capbox}%
   \ifdim\pagegoal=\maxdimen \setlength\caprest{\textheight}\else
     \setlength\caprest{\dimexpr\pagegoal-\pagetotal\relax}\fi
   \addtolength\caprest{-4.2\baselineskip}%
-  \ifdim\caprest<0.70\capalto
-    \capdiferidatrue\capflotante{#1}{#2}{#3}%
-  \else
-    \ifdim\caprest<\capalto \sbox\capbox{\capimg{#1}{#2}{\caprest}}\fi
-    \addvspace{6pt}\begin{center}\usebox\capbox\par\vspace{2pt}%
-    \captionof{figure}{#3}\end{center}\par\addvspace{4pt}%
+  \ifdim\caprest<\capalto
+    \ifdim\caprest<\capminimo\capalto
+      \newpage
+    \else
+      \sbox\capbox{\capimg{#1}{#2}{\caprest}}%
+    \fi
   \fi
-  \fi\fi}
+  \vspace{6pt plus 1fil}{\centering\usebox\capbox\par\vspace{2pt}%
+  \captionof{figure}{#3}\par}\vspace{4pt plus 1fil}}
+\newcommand{\capminimo}{0.55}
 
 % Menos huecos: los flotantes pueden ocupar más de la página
 \renewcommand{\topfraction}{0.9}
@@ -584,7 +580,6 @@ Descargar mediciones & Botón \textbf{Descargar datos (CSV)} en Experimentos \\
 Los errores de datos aparecen en un recuadro rojo que empieza con «Dato no válido:». El programa no se cierra: basta con corregir el dato.
 \end{cajaaviso}
 
-\captura{recorte}{17_mensaje_error.png}{Ejemplo de mensaje de error: al escribir ABD con el conjunto A, B, C aparece «Dato no válido: la permutación debe usar exactamente los elementos del conjunto».}
 
 \rowcolors{2}{rcclaro}{white}
 \begin{longtable}[]{@{}
@@ -616,6 +611,9 @@ El navegador no se abre & Abra manualmente \nolinkurl{http://localhost:8501} \\
 «Port 8501 is already in use» & Cierre la otra ventana del sistema, o use \texttt{streamlit\ run\ app.py\ -\/-server.port\ 8502} y abra \nolinkurl{http://localhost:8502} \\
 \end{longtable}
 
+\captura{recorte}{17_mensaje_error.png}{Ejemplo de mensaje de error: al escribir ABD con el conjunto A, B, C aparece «Dato no válido: la permutación debe usar exactamente los elementos del conjunto».}
+
+
 \needspace{8\baselineskip}
 \section{8. Preguntas frecuentes}
 
@@ -630,5 +628,22 @@ El navegador no se abre & Abra manualmente \nolinkurl{http://localhost:8501} \\
 \textcolor{rcazul}{\textbf{\sffamily ¿Dónde están los datos de los experimentos?}} En la carpeta \nolinkurl{datos/}, en formato CSV, que se abre con Excel. Si todo aparece en una sola columna, use \emph{Datos > Desde texto/CSV} y elija la coma como separador.
 
 
+
+
+\vspace{14pt}
+\begin{tcolorbox}[enhanced,colback=rcazul,colframe=rcazul,coltext=white,arc=3pt,boxrule=0pt,
+  borderline north={4pt}{0pt}{rcnaranja},left=12pt,right=12pt,top=8pt,bottom=8pt,
+  title={\sffamily\bfseries\large Guía rápida},coltitle=white,colbacktitle=rcazulos,attach boxed title to top left={yshift=-2pt,xshift=10pt},boxed title style={arc=2pt,boxrule=0pt}]
+\sffamily\small\rowcolors{1}{rcazul}{rcazul}
+\begin{tabular}{@{}>{\color{rcverde}\bfseries}p{0.30\linewidth}>{\color{white}}p{0.62\linewidth}@{}}
+Abrir en Windows & Doble clic en \texttt{INICIAR.bat} \\
+Instalar (una vez) & \texttt{python -m pip install -r requirements.txt} \\
+Ejecutar & \texttt{streamlit run app.py} \\
+Si no se reconoce & Use \texttt{py -m pip} o \texttt{py -m streamlit} \\
+Dirección & \texttt{http://localhost:8501} \\
+Cerrar & \texttt{Ctrl + C} en la terminal \\
+Rangos & Empiezan en 0 \\
+\end{tabular}
+\end{tcolorbox}
 
 \end{document}
