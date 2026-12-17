@@ -1,0 +1,137 @@
+=====================================================================
+ PROYECTO 6 - RANKING, UNRANKING Y GENERACION ORDENADA
+ Estructuras Discretas I - Instrucciones para el equipo
+=====================================================================
+
+QUE HAY EN ESTA CARPETA
+-----------------------
+  Entregables\   -> Manual de usuario, Memoria descriptiva, Cuaderno de
+                    validacion y experimentos, Articulo IEEE (docx y pdf),
+                    Poster (pptx y pdf) y la GUIA FINAL (que hace cada uno).
+  Software\      -> El programa completo (app.py, nucleo, tests, etc.).
+  LEEME_INSTRUCCIONES.txt -> este archivo.
+
+
+PASO 0. DESCOMPRIMIR
+--------------------
+  Clic derecho en el .zip -> "Extraer todo..." -> Extraer.
+  (No ejecutes nada desde dentro del zip sin extraer.)
+
+
+PASO 1. INSTALAR PYTHON (solo la primera vez)
+---------------------------------------------
+  Se necesita Python 3.11 o mas nuevo (recomendado 3.12 o 3.13).
+
+  1) Entra a https://www.python.org/downloads/ y descarga Python.
+  2) Al instalar, MARCA la casilla "Add python.exe to PATH"
+     (abajo en la primera pantalla). Luego "Install Now".
+  3) Para comprobar, abre un cmd y escribe:
+
+        python --version
+
+     Debe salir algo como "Python 3.13.x". Si dice que no se reconoce
+     el comando, reinstala Python marcando "Add python.exe to PATH".
+
+
+PASO 2. ABRIR EL CMD EN LA CARPETA Software
+-------------------------------------------
+  1) Abre la carpeta "Software" (la que tiene app.py y requirements.txt).
+  2) Haz clic en la barra de direcciones de arriba del Explorador
+     (donde sale la ruta), borra lo que hay, escribe:   cmd
+     y presiona Enter.
+  3) Se abre una ventana negra ya ubicada en esa carpeta.
+     Comprueba con:
+
+        dir
+
+     Debes ver app.py y requirements.txt en la lista.
+
+
+PASO 3. INSTALAR LAS LIBRERIAS (solo la primera vez, necesita internet)
+----------------------------------------------------------------------
+  Copia y pega estas lineas UNA POR UNA en el cmd (Enter despues de cada una):
+
+        python -m venv .venv
+        .venv\Scripts\activate
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+  - Tras la segunda linea veras (.venv) al inicio de la linea: eso esta bien.
+  - La ultima linea tarda unos minutos (descarga streamlit, pandas, etc.).
+    Espera a que termine y vuelva a aparecer el cursor.
+
+
+PASO 4. EJECUTAR EL PROGRAMA
+----------------------------
+  En el mismo cmd (con (.venv) al inicio):
+
+        streamlit run app.py
+
+  - Se abre solo el navegador en http://localhost:8501
+    (si no se abre, copia esa direccion en Chrome o Edge).
+  - Si la primera vez pregunta un correo, solo presiona Enter.
+  - Si Windows pregunta por el Firewall, dale "Permitir".
+  - Para cerrar el programa: en el cmd presiona Ctrl + C.
+  - NO cierres la ventana del cmd mientras uses el programa.
+
+
+LAS SIGUIENTES VECES (ya instalado)
+-----------------------------------
+  Abre el cmd en la carpeta Software (Paso 2) y pega:
+
+        .venv\Scripts\activate
+        streamlit run app.py
+
+  Atajo: tambien puedes hacer doble clic en  Software\INICIAR.bat
+  (hace la instalacion la primera vez y luego abre el programa).
+
+
+OPCIONAL: CORRER LAS PRUEBAS Y LOS EXPERIMENTOS
+-----------------------------------------------
+  Con (.venv) activo, dentro de Software:
+
+        pytest
+            -> deben pasar las 212 pruebas ("212 passed").
+
+        python -m experimentos.ejecutar_todo --rapido
+            -> regenera tablas (datos\) y figuras (experimentos\figuras\).
+
+
+OPCIONAL: DESCARGAR DESDE GITHUB EN VEZ DEL ZIP
+-----------------------------------------------
+  El repositorio es privado: primero Benja tiene que agregarte como
+  colaborador (en GitHub: Settings -> Collaborators) y tu aceptar la
+  invitacion. Necesitas Git instalado (https://git-scm.com/download/win).
+  Luego, en un cmd abierto en la carpeta donde lo quieras guardar:
+
+        git clone https://github.com/frankefer/Trabajo_Final.git
+        cd Trabajo_Final
+
+  y sigue desde el PASO 3.
+  Para subir tu commit (pide la Guia Final, en Entregables):
+
+        git add README.md
+        git commit -m "Agrega mi nombre al equipo"
+        git push
+
+
+PROBLEMAS COMUNES
+-----------------
+  * "python no se reconoce como comando":
+      Python no esta en el PATH. Reinstala marcando "Add python.exe to PATH",
+      o usa  py  en lugar de  python  (ej.:  py -m venv .venv).
+
+  * "No matching distribution found" o errores al instalar pandas/numpy:
+      Tu Python es muy viejo (3.10 o menos). Instala 3.12 o 3.13,
+      borra la carpeta .venv y repite el Paso 3.
+
+  * "streamlit no se reconoce como comando":
+      Olvidaste activar el entorno. Ejecuta  .venv\Scripts\activate
+      y vuelve a intentar (o usa:  python -m streamlit run app.py).
+
+  * ".venv\Scripts\activate no se reconoce" en PowerShell:
+      Estas en PowerShell, no en cmd. Escribe  cmd  y Enter, y repite.
+
+  * El navegador no se abre: entra manualmente a http://localhost:8501
+
+  * Puerto ocupado: streamlit run app.py --server.port 8502

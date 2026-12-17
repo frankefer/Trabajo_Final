@@ -1,0 +1,242 @@
+TY  - CHAP
+AU  - Lehmer, D. H.
+PY  - 1960
+TI  - Teaching combinatorial tricks to a computer
+T2  - Combinatorial analysis
+PB  - American Mathematical Society
+SP  - 179
+EP  - 193
+ER  - 
+
+TY  - BOOK
+AU  - Nijenhuis, A.
+AU  - Wilf, H. S.
+PY  - 1978
+TI  - Combinatorial algorithms for computers and calculators
+PB  - Academic Press
+ET  - 2.ª ed.
+ER  - 
+
+TY  - BOOK
+AU  - Kreher, D. L.
+AU  - Stinson, D. R.
+PY  - 1999
+TI  - Combinatorial algorithms: Generation, enumeration, and search
+PB  - CRC Press
+ER  - 
+
+TY  - BOOK
+AU  - Knuth, D. E.
+PY  - 2011
+TI  - The art of computer programming: Vol. 4A. Combinatorial algorithms, Part 1
+PB  - Addison-Wesley
+ER  - 
+
+TY  - JOUR
+AU  - Myrvold, W.
+AU  - Ruskey, F.
+PY  - 2001
+TI  - Ranking and unranking permutations in linear time
+JO  - Information Processing Letters
+VL  - 79
+IS  - 6
+DO  - 10.1016/S0020-0190(01)00141-7
+SP  - 281
+EP  - 284
+UR  - https://doi.org/10.1016/S0020-0190(01)00141-7
+ER  - 
+
+TY  - CONF
+AU  - Mareš, M.
+AU  - Straka, M.
+PY  - 2007
+TI  - Linear-time ranking of permutations
+T2  - Algorithms – ESA 2007
+PB  - Springer
+DO  - 10.1007/978-3-540-75520-3_18
+SP  - 187
+EP  - 193
+UR  - https://doi.org/10.1007/978-3-540-75520-3_18
+ER  - 
+
+TY  - JOUR
+AU  - Buckles, B. P.
+AU  - Lybanon, M.
+PY  - 1977
+TI  - Algorithm 515: Generation of a vector from the lexicographical index
+JO  - ACM Transactions on Mathematical Software
+VL  - 3
+IS  - 2
+DO  - 10.1145/355732.355739
+SP  - 180
+EP  - 182
+UR  - https://doi.org/10.1145/355732.355739
+ER  - 
+
+TY  - JOUR
+AU  - Martínez, C.
+AU  - Molinero, X.
+PY  - 2001
+TI  - A generic approach for the unranking of labeled combinatorial classes
+JO  - Random Structures & Algorithms
+VL  - 19
+IS  - 3–4
+DO  - 10.1002/rsa.10025
+SP  - 472
+EP  - 497
+UR  - https://doi.org/10.1002/rsa.10025
+ER  - 
+
+TY  - PAT
+AU  - Gray, F.
+PY  - 1953
+TI  - Pulse code communication
+PB  - U.S. Patent and Trademark Office
+ER  - 
+
+TY  - JOUR
+AU  - Bitner, J. R.
+AU  - Ehrlich, G.
+AU  - Reingold, E. M.
+PY  - 1976
+TI  - Efficient generation of the binary reflected Gray code and its applications
+JO  - Communications of the ACM
+VL  - 19
+IS  - 9
+DO  - 10.1145/360336.360343
+SP  - 517
+EP  - 521
+UR  - https://doi.org/10.1145/360336.360343
+ER  - 
+
+TY  - JOUR
+AU  - Savage, C.
+PY  - 1997
+TI  - A survey of combinatorial Gray codes
+JO  - SIAM Review
+VL  - 39
+IS  - 4
+DO  - 10.1137/S0036144595295272
+SP  - 605
+EP  - 629
+UR  - https://doi.org/10.1137/S0036144595295272
+ER  - 
+
+TY  - JOUR
+AU  - MacIver, D. R.
+AU  - Hatfield-Dodds, Z.
+PY  - 2019
+TI  - Hypothesis: A new approach to property-based testing
+JO  - Journal of Open Source Software
+VL  - 4
+IS  - 43
+DO  - 10.21105/joss.01891
+SP  - 1891
+UR  - https://doi.org/10.21105/joss.01891
+ER  - 
+
+TY  - JOUR
+AU  - Meurer, A.
+PY  - 2017
+TI  - SymPy: Symbolic computing in Python
+JO  - PeerJ Computer Science
+VL  - 3
+DO  - 10.7717/peerj-cs.103
+SP  - e103
+UR  - https://doi.org/10.7717/peerj-cs.103
+ER  - 
+
+TY  - JOUR
+AU  - Virtanen, P.
+PY  - 2020
+TI  - SciPy 1.0: Fundamental algorithms for scientific computing in Python
+JO  - Nature Methods
+VL  - 17
+DO  - 10.1038/s41592-019-0686-2
+SP  - 261
+EP  - 272
+UR  - https://doi.org/10.1038/s41592-019-0686-2
+ER  - 
+
+TY  - JOUR
+AU  - Pearson, K.
+PY  - 1900
+TI  - On the criterion that a given system of deviations from the probable in the case of a correlated system of variables is such that it can be reasonably supposed to have arisen from random sampling
+JO  - The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science
+VL  - 50
+IS  - 302
+DO  - 10.1080/14786440009463897
+SP  - 157
+EP  - 175
+UR  - https://doi.org/10.1080/14786440009463897
+ER  - 
+
+TY  - BOOK
+AU  - Rosen, K. H.
+PY  - 2019
+TI  - Discrete mathematics and its applications
+PB  - McGraw-Hill Education
+ET  - 8.ª ed.
+ER  - 
+
+TY  - JOUR
+AU  - Genitrini, A.
+AU  - Pépin, M.
+PY  - 2021
+TI  - Lexicographic unranking of combinations revisited
+JO  - Algorithms
+VL  - 14
+IS  - 3
+DO  - 10.3390/a14030097
+SP  - 97
+UR  - https://doi.org/10.3390/a14030097
+ER  - 
+
+TY  - JOUR
+AU  - Kruchinin, V.
+AU  - Shablya, Y.
+AU  - Kruchinin, D.
+AU  - Rulevskiy, V.
+PY  - 2022
+TI  - Unranking small combinations of a large set in co-lexicographic order
+JO  - Algorithms
+VL  - 15
+IS  - 2
+DO  - 10.3390/a15020036
+SP  - 36
+UR  - https://doi.org/10.3390/a15020036
+ER  - 
+
+TY  - JOUR
+AU  - Ruskey, F.
+AU  - Williams, A.
+PY  - 2009
+TI  - The coolest way to generate combinations
+JO  - Discrete Mathematics
+VL  - 309
+IS  - 17
+DO  - 10.1016/j.disc.2007.11.048
+SP  - 5305
+EP  - 5320
+UR  - https://doi.org/10.1016/j.disc.2007.11.048
+ER  - 
+
+TY  - JOUR
+AU  - Mütze, T.
+PY  - 2023
+TI  - Combinatorial Gray codes—an updated survey
+JO  - The Electronic Journal of Combinatorics
+VL  - DS26
+UR  - https://www.combinatorics.org/ojs/index.php/eljc/article/view/ds26
+ER  - 
+
+TY  - JOUR
+AU  - Lampret, V.
+PY  - 2024
+TI  - Accurate approximations of classical and generalized binomial coefficients
+JO  - Computational and Applied Mathematics
+VL  - 43
+DO  - 10.1007/s40314-024-02851-y
+SP  - 341
+UR  - https://doi.org/10.1007/s40314-024-02851-y
+ER  - 
