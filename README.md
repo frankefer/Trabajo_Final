@@ -121,6 +121,7 @@ Incluye los casos de validación mínima del enunciado (rangos desde 0):
 - Condori Ttacca Franklin
 - Chavez Singuña Sarahi
 - Machaca Ticona Frank Alberth
+- Gutierrez Mamani Kevin Daniel
 
 ## Uso de IA
 
