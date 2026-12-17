@@ -120,6 +120,7 @@ Incluye los casos de validación mínima del enunciado (rangos desde 0):
 <!-- Cada integrante agrega su nombre en una línea y hace commit. -->
 - Condori Ttacca Franklin
 - Chavez Singuña Sarahi
+- Chaña Arque Kevin Yampier
 - Machaca Ticona Frank Alberth
 - Gutierrez Mamani Kevin Daniel
 
