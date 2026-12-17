@@ -91,7 +91,7 @@ OPCIONAL: CORRER LAS PRUEBAS Y LOS EXPERIMENTOS
   Con (.venv) activo, dentro de Software:
 
         pytest
-            -> deben pasar las 212 pruebas ("212 passed").
+            -> deben pasar las 214 pruebas ("214 passed").
 
         python -m experimentos.ejecutar_todo --rapido
             -> regenera tablas (datos\) y figuras (experimentos\figuras\).
@@ -99,20 +99,15 @@ OPCIONAL: CORRER LAS PRUEBAS Y LOS EXPERIMENTOS
 
 OPCIONAL: DESCARGAR DESDE GITHUB EN VEZ DEL ZIP
 -----------------------------------------------
-  El repositorio es privado: primero Benja tiene que agregarte como
-  colaborador (en GitHub: Settings -> Collaborators) y tu aceptar la
-  invitacion. Necesitas Git instalado (https://git-scm.com/download/win).
-  Luego, en un cmd abierto en la carpeta donde lo quieras guardar:
+  El repositorio es publico: https://github.com/frankefer/Trabajo_Final
+  Necesitas Git instalado (https://git-scm.com/download/win).
+  En un cmd abierto en la carpeta donde lo quieras guardar:
 
         git clone https://github.com/frankefer/Trabajo_Final.git
         cd Trabajo_Final
 
-  y sigue desde el PASO 3.
-  Para subir tu commit (pide la Guia Final, en Entregables):
-
-        git add README.md
-        git commit -m "Agrega mi nombre al equipo"
-        git push
+  y sigue desde el PASO 3. Para subir cambios hace falta ser
+  colaborador del repositorio (Benja te agrega en Settings -> Collaborators).
 
 
 PROBLEMAS COMUNES

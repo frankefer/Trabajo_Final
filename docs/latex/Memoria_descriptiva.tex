@@ -140,7 +140,7 @@ Paso a paso & Desarrollo del ranking y del unranking fila por fila, árbol de de
 
 \section{Resultados principales}
 
-\textbf{Validación:} el sistema reproduce exactamente todos los casos mínimos: \(\operatorname{rank}(\text{CAB}) = 4\), \(\operatorname{rank}(\{2,4,5\}) = 13\) y \(\operatorname{rank}(\operatorname{unrank}(r)) = r\) para todos los rangos con \(n \le 10\) (3 628 800 permutaciones). Las 212 pruebas automáticas pasan, incluido el contraste con \texttt{itertools} y SymPy.
+\textbf{Validación:} el sistema reproduce exactamente todos los casos mínimos: \(\operatorname{rank}(\text{CAB}) = 4\), \(\operatorname{rank}(\{2,4,5\}) = 13\) y \(\operatorname{rank}(\operatorname{unrank}(r)) = r\) para todos los rangos con \(n \le 10\) (3 628 800 permutaciones). Las 214 pruebas automáticas pasan, incluido el contraste con \texttt{itertools} y SymPy.
 
 \textbf{Experimento:} con 30 repeticiones por tamaño y semilla 2026, el tiempo de unranking crece de forma polinomial (pendiente log-log frente a \(n\) de 0,99 en permutaciones y 1,36 en combinaciones), mientras que la enumeración crece en proporción al número de objetos (pendiente frente a \(N\) de 1,01 y 1,03). Con \(n = 9\) el unranking es unas 42 002 veces más rápido que recorrer la lista; con \(n = 20\) responde en 3.3 µs. El muestreo por unranking es uniforme: con \(10^5\) muestras, \(p = 0{{,}}395\), \(0{{,}}116\) y \(0{{,}}838\) en la prueba \(\chi^2\).
 
